@@ -23,7 +23,7 @@ import { createEventCasterEvent } from './tasks/eventCaster/createEventCasterEve
 import { rsvpForEventCasterEvent } from './tasks/eventCaster/rsvpForEventCasterEvent'
 import exportKeysJob from './tasks/exportKeysJob'
 
-const crontabProduction = `
+export const crontabProduction = `
 */5 * * * * monitor
 */5 * * * * allJobs
 0 3 * * * allJobs ?id=allJobsFullScan {fullScan: true}
@@ -31,14 +31,13 @@ const crontabProduction = `
 30 * * * * addRenewalJobsHourly
 15 0 * * * addRenewalJobsDaily
 45 6 * * 0 addRenewalJobsWeekly
-*/5 * * * * addKeyJobs
 */5 * * * * addHookJobs
 0 0 * * * notifyExpiringKeysForNetwork
 0 0 * * * notifyExpiredKeysForNetwork
 30 */6 * * * checkBalances
 `
 
-const cronTabTesting = `
+export const cronTabTesting = `
 */5 * * * * monitor
 */15 * * * * allJobs
 0 3 * * * allJobs ?id=allJobsFullScan {fullScan: true}
@@ -46,11 +45,32 @@ const cronTabTesting = `
 30 * * * * addRenewalJobsHourly
 15 0 * * * addRenewalJobsDaily
 45 6 * * 0 addRenewalJobsWeekly
-*/1 * * * * addKeyJobs
 */1 * * * * addHookJobs
 0 0 * * * notifyExpiringKeysForNetwork
 0 0 * * * notifyExpiredKeysForNetwork
 `
+
+export const taskList = {
+  exportKeysJob,
+  checkBalances,
+  monitor,
+  allJobs,
+  notifyExpiredKeysForNetwork,
+  notifyExpiringKeysForNetwork,
+  addRenewalJobs,
+  addRenewalJobsHourly,
+  addRenewalJobsDaily,
+  addRenewalJobsWeekly,
+  addHookJobs,
+  sendEmailJob,
+  sendToAllJob,
+  sendHook,
+  fiatRenewalJob,
+  cryptoRenewalJob,
+  downloadReceipts,
+  createEventCasterEvent,
+  rsvpForEventCasterEvent,
+}
 
 const crontab = config.isProduction ? crontabProduction : cronTabTesting
 
@@ -91,27 +111,7 @@ export async function startWorker() {
     concurrency: 5,
     noHandleSignals: false,
     pollInterval: 1000,
-    taskList: {
-      exportKeysJob,
-      checkBalances,
-      monitor,
-      allJobs,
-      notifyExpiredKeysForNetwork,
-      notifyExpiringKeysForNetwork,
-      addRenewalJobs,
-      addRenewalJobsHourly,
-      addRenewalJobsDaily,
-      addRenewalJobsWeekly,
-      addHookJobs,
-      sendEmailJob,
-      sendToAllJob,
-      sendHook,
-      fiatRenewalJob,
-      cryptoRenewalJob,
-      downloadReceipts,
-      createEventCasterEvent,
-      rsvpForEventCasterEvent,
-    },
+    taskList,
   })
 
   await runner.promise
