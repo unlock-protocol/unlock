@@ -1,5 +1,8 @@
 import { it, describe, expect } from 'vitest'
-import { shouldSkip } from '~/components/interface/checkout/main/utils'
+import {
+  getNumberOfRecurringPayments,
+  shouldSkip,
+} from '~/components/interface/checkout/main/utils'
 
 describe('shouldSkip', () => {
   it('it should skip if skipRecipient is set at the root level', () => {
@@ -85,5 +88,19 @@ describe('shouldSkip', () => {
         },
       }).skipRecipient
     ).toBe(false)
+  })
+})
+
+describe('getNumberOfRecurringPayments', () => {
+  it('returns the configured number of renewals', () => {
+    expect(getNumberOfRecurringPayments(12, 1)).toBe(12)
+    expect(getNumberOfRecurringPayments('3', 137)).toBe(3)
+    expect(getNumberOfRecurringPayments('forever', 10)).toBe(Infinity)
+    expect(getNumberOfRecurringPayments(undefined, 1)).toBe(0)
+  })
+
+  it('returns no renewals on networks where recurring approvals are disabled', () => {
+    expect(getNumberOfRecurringPayments(12, 8453)).toBe(0)
+    expect(getNumberOfRecurringPayments('forever', 8453)).toBe(0)
   })
 })
