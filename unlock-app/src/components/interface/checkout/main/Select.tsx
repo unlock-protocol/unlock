@@ -23,7 +23,7 @@ import { numberOfAvailableKeys } from '~/utils/checkoutLockUtils'
 import { minifyAddress } from '@unlock-protocol/ui'
 import { useCreditCardEnabled } from '~/hooks/useCreditCardEnabled'
 import { getLockUsdPrice } from '~/hooks/useUSDPricing'
-import { shouldSkip } from './utils'
+import { isRecurringApprovalDisabled, shouldSkip } from './utils'
 import { AiFillWarning as WarningIcon } from 'react-icons/ai'
 import { useGetLockProps } from '~/hooks/useGetLockProps'
 import Disconnect from './Disconnect'
@@ -56,8 +56,9 @@ const LockOption = ({ disabled, lock }: LockOptionProps) => {
     })
 
   const showRenewalLabel =
-    lock.recurringPayments === 'forever' ||
-    !isNaN(Number(lock.recurringPayments))
+    !isRecurringApprovalDisabled(lock.network) &&
+    (lock.recurringPayments === 'forever' ||
+      !isNaN(Number(lock.recurringPayments)))
 
   const numberOfRenewals = !isNaN(Number(lock.recurringPayments))
     ? `${lock.recurringPayments} times`

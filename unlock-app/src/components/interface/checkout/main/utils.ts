@@ -97,10 +97,19 @@ export const validateEmail = (email: string) => {
     )
 }
 
+// Networks where the checkout does not ask for token approvals beyond the
+// price of the purchase itself, so memberships there do not renew automatically.
+const NETWORKS_WITHOUT_RECURRING_APPROVALS = [8453]
+
+export const isRecurringApprovalDisabled = (network?: number): boolean => {
+  return !!network && NETWORKS_WITHOUT_RECURRING_APPROVALS.includes(network)
+}
+
 export const getNumberOfRecurringPayments = (
-  renewals: number | string | undefined
+  renewals: number | string | undefined,
+  network?: number
 ): number => {
-  if (!renewals) {
+  if (!renewals || isRecurringApprovalDisabled(network)) {
     return 0
   }
   if (typeof renewals === 'string' && renewals.toLowerCase() === 'forever') {

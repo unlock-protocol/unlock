@@ -55,7 +55,8 @@ export function ConfirmCrypto({
 
   const numberOfRecurringPayments = getNumberOfRecurringPayments(
     paywallConfig?.locks[lockAddress]?.recurringPayments ||
-      paywallConfig?.recurringPayments
+      paywallConfig?.recurringPayments,
+    lockNetwork
   )
 
   const recurringPayments: number[] = new Array(recipients.length).fill(
