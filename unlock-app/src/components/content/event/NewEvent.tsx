@@ -8,6 +8,7 @@ import { locksmith } from '~/config/locksmith'
 import { networks } from '@unlock-protocol/networks'
 import { formDataToMetadata } from '~/components/interface/locks/metadata/utils'
 import { useProvider } from '~/hooks/useProvider'
+import { assertLockDeploymentEnabled } from '~/utils/networks'
 import { EventStatus } from '@unlock-protocol/types'
 import { PaywallConfigType } from '@unlock-protocol/core'
 import { EventsLayout } from './Layout/constants'
@@ -65,6 +66,7 @@ export const NewEvent = () => {
 
   const onSubmit = async (formData: NewEventForm) => {
     try {
+      assertLockDeploymentEnabled(formData.network)
       const walletService = await getWalletService(formData.network)
 
       // Create initial event with pending status
