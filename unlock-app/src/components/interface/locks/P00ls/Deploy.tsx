@@ -9,6 +9,7 @@ import {
   UNLIMITED_KEYS_DURATION,
 } from '~/constants'
 import networks from '@unlock-protocol/networks'
+import { assertLockDeploymentEnabled } from '~/utils/networks'
 import { ToastHelper } from '@unlock-protocol/ui'
 import { locksmith } from '~/config/locksmith'
 import { useCheckoutConfigUpdate } from '~/hooks/useCheckoutConfig'
@@ -95,6 +96,7 @@ export const Deploy: React.FC = () => {
       currencyContractAddress: string
       keyPrice: string
     }) => {
+      assertLockDeploymentEnabled(values.network)
       const walletService = await getWalletService(values.network)
       const expirationInSeconds = Math.ceil(
         values.expirationDuration * ONE_DAY_IN_SECONDS

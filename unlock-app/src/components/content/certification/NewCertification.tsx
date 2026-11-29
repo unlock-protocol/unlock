@@ -12,6 +12,7 @@ import { useSaveLockSettings } from '~/hooks/useLockSettings'
 import { getSlugForName } from '~/utils/slugs'
 import { locksmith } from '~/config/locksmith'
 import { useProvider } from '~/hooks/useProvider'
+import { assertLockDeploymentEnabled } from '~/utils/networks'
 
 export interface TransactionDetails {
   hash: string
@@ -31,6 +32,7 @@ export const NewCertification = () => {
     let lockAddress
     const walletService = await getWalletService(formData.network)
     try {
+      assertLockDeploymentEnabled(formData.network)
       formData.metadata.slug = await getSlugForName(formData.lock.name)
       const lockParams = {
         ...formData.lock,
