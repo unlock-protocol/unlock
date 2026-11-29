@@ -11,7 +11,6 @@ REQUIRED_VARS=(
   GNOSIS_PROVIDER
   POLYGON_PROVIDER
   ZKSYNC_PROVIDER
-  ZKEVM_PROVIDER
   ARBITRUM_PROVIDER
   CELO_PROVIDER
   AVALANCHE_PROVIDER
@@ -48,7 +47,6 @@ jq -n \
   --arg gno "$GNOSIS_PROVIDER" \
   --arg pol "$POLYGON_PROVIDER" \
   --arg zks "$ZKSYNC_PROVIDER" \
-  --arg zke "$ZKEVM_PROVIDER" \
   --arg arb "$ARBITRUM_PROVIDER" \
   --arg cel "$CELO_PROVIDER" \
   --arg avx "$AVALANCHE_PROVIDER" \
@@ -65,7 +63,6 @@ jq -n \
     GNOSIS_PROVIDER:        $gno,
     POLYGON_PROVIDER:       $pol,
     ZKSYNC_PROVIDER:        $zks,
-    ZKEVM_PROVIDER:         $zke,
     ARBITRUM_PROVIDER:      $arb,
     CELO_PROVIDER:          $cel,
     AVALANCHE_PROVIDER:     $avx,
