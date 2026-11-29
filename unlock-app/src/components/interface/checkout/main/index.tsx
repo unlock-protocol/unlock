@@ -17,7 +17,6 @@ import { Password } from './Password'
 import { Promo } from './Promo'
 import { isEqual } from 'lodash'
 import { CheckoutHead, TopNavigation } from '../Shell'
-import { BaseGovernanceIncidentNotice } from '../BaseGovernanceIncidentNotice'
 import { PaywallConfigType } from '@unlock-protocol/core'
 import { Guild } from './Guild'
 import { Gitcoin } from './Gitcoin'
@@ -251,7 +250,6 @@ export function Checkout({
         onBack={onBack}
       />
       <CheckoutHead iconURL={paywallConfig.icon} title={paywallConfig.title} />
-      <BaseGovernanceIncidentNotice paywallConfig={paywallConfig} />
       <Content />
     </div>
   )
