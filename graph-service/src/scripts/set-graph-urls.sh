@@ -19,7 +19,6 @@ REQUIRED_VARS=(
   LINEA_SUBGRAPH
   SCROLL_SUBGRAPH
   ZKSYNC_SUBGRAPH
-  ZKEVM_SUBGRAPH
 )
 
 MISSING=()
@@ -54,7 +53,6 @@ jq -n \
   --arg linea "$LINEA_SUBGRAPH" \
   --arg scroll "$SCROLL_SUBGRAPH" \
   --arg zksync "$ZKSYNC_SUBGRAPH" \
-  --arg zkevm "$ZKEVM_SUBGRAPH" \
   '{
     MAINNET_SUBGRAPH: $mainnet,
     OPTIMISM_SUBGRAPH: $optimism,
@@ -69,6 +67,5 @@ jq -n \
     SEPOLIA_SUBGRAPH: $sepolia,
     LINEA_SUBGRAPH: $linea,
     SCROLL_SUBGRAPH: $scroll,
-    ZKSYNC_SUBGRAPH: $zksync,
-    ZKEVM_SUBGRAPH: $zkevm
+    ZKSYNC_SUBGRAPH: $zksync
   }' | yarn wrangler secret bulk
