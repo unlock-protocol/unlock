@@ -1,10 +1,7 @@
 import { Button } from '@unlock-protocol/ui'
 import useClipboard from 'react-use-clipboard'
 import { FiCopy as CopyIcon } from 'react-icons/fi'
-import {
-  SiDiscord as DiscordIcon,
-  SiGithub as GithubIcon,
-} from 'react-icons/si'
+import { SiGithub as GithubIcon } from 'react-icons/si'
 
 interface Props {
   error: Error
@@ -24,7 +21,7 @@ export function ErrorFallback(props: Props) {
         <h1 className="text-xl font-bold"> Something went wrong...</h1>
         <p className="text-gray-600">
           To report this, please open an issue with the event ID and details on
-          github or tell us about it on discord.
+          github.
         </p>
       </header>
       <main className="py-6 space-y-6">
@@ -58,14 +55,6 @@ export function ErrorFallback(props: Props) {
           size="small"
         >
           Go Back
-        </Button>
-        <Button
-          size="small"
-          as="a"
-          iconLeft={<DiscordIcon key="discord" />}
-          href="https://discord.unlock-protocol.com/"
-        >
-          Join Discord
         </Button>
         <Button
           size="small"

@@ -17,13 +17,7 @@ The checkout can be used in a few different ways:
 
 ## Examples
 
-There are two places you can experience what that looks like without having to write any code or configure your own URL.
-
-We use it on our [Discord](https://discord.unlock-protocol.com/) so people can get an Unlock Membership and get members-only access in our Discord server. Click on the "Unlock Discord" button in the lobby channel and that will take you through the checkout process.
-
-<p>
-  <img alt="Unlock Discord button" width="225" src="/img/tools/checkout/unlock-discord-button.png"/>
-</p>
+You can experience what that looks like without having to write any code or configure your own URL.
 
 From the Unlock [Dashboard](https://app.unlock-protocol.com/dashboard). After you [deploy your first "Lock"](https://unlock-protocol.com/guides/how-to-create-a-lock/) and the transaction has been confirmed. You can click on the lock in the list to pull up the lock details page and then you can click on the "Tools" menu in the top right corner and "Demo" to view it in action. That will pull up an example webpage with the checkout embedded based on the default configuration and using the information from your lock.
 

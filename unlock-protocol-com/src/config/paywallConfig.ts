@@ -9,7 +9,7 @@ export const paywallConfig = {
   },
   icon: 'https://raw.githubusercontent.com/unlock-protocol/unlock/master/design/brand/1808-Unlock-Identity_Unlock-WordMark.svg',
   callToAction: {
-    default: `Get an Unlock membership to access our Discord, blog comments and more! No xDAI to pay for gas? Click the Claim button.`,
+    default: `Get an Unlock membership to access blog comments and more! No xDAI to pay for gas? Click the Claim button.`,
   },
 }
 

@@ -22,7 +22,7 @@ const UNLOCK_GRANT_HELP = [
   {
     Icon: LaptopIcon,
     title: 'Technical Guidance for Project Development',
-    text: "Get help from our developers on Discord! We'll provide feedback and prioritize your issues.",
+    text: "Get help from our developers on Github! We'll provide feedback and prioritize your issues.",
   },
   {
     Icon: SpeakerPhoneIcon,

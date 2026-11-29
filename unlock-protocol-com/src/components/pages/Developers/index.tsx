@@ -324,16 +324,13 @@ function GotStuckSection() {
             Have Questions? Got Stuck? Need an inspiration?
           </h3>
           <p className="text-lg text-brand-gray">
-            Connect with a community of developers on Discord and Github
-            building cool stuff with Unlock.
+            Connect with a community of developers on Github building cool stuff
+            with Unlock.
           </p>
         </div>
       </header>
 
       <div className="flex gap-6">
-        <Button as={Link} href={SOCIAL_URL.discord} variant="outlined-primary">
-          Join Discord
-        </Button>
         <Button as={Link} href={SOCIAL_URL.github} variant="outlined-primary">
           Join Github
         </Button>

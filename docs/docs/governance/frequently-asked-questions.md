@@ -18,7 +18,7 @@ A proposal is a blockchain-executable transaction: **it is code**. This means th
 
 ## What is the lifecycle of a proposal?
 
-Proposals start as discussions and conversations. We suggest using [Discord](https://discord.unlock-protocol.com) but they can happen anywhere as long as they are _visible_ by all token holders. These conversations can be initiated by any community member. In the beginning, proposals are discussed between community members with the intention of making voting easier and straightforward by increasing awareness.
+Proposals start as discussions and conversations. They can happen anywhere as long as they are _visible_ by all token holders. These conversations can be initiated by any community member. In the beginning, proposals are discussed between community members with the intention of making voting easier and straightforward by increasing awareness.
 
 Once a relative consensus has been reached in the community, a community member will submit the proposal for votes, in the form of executable code.
 
@@ -28,13 +28,13 @@ If the proposal gets approved by a majority and if a quorum has been reached, th
 
 ## Where do governance discussions take place?
 
-Governance discussions can take place on our [Discord](https://discord.unlock-protocol.com) in the “Unlock DAO” section. Any community member can discuss the protocol and governance anywhere they want but we suggest having these discussions in the open to gather feedback and buy in.
+Any community member can discuss the protocol and governance anywhere they want but we suggest having these discussions in the open to gather feedback and buy in.
 
 ## What is the Unlock Protocol Token (UP)
 
 The Unlock Protocol governance tokens, also known as [UP tokens](https://docs.unlock-protocol.com/governance/unlock-dao-tokens), are the governance tokens for the Unlock Protocol. Holders of UP tokens collectively form the Unlock DAO.
 
-Here is [a full FAQ and description of the UP tokens](https://docs.unlock-protocol.com/governance/unlock-dao-tokens), including tokenomics. 
+Here is [a full FAQ and description of the UP tokens](https://docs.unlock-protocol.com/governance/unlock-dao-tokens), including tokenomics.
 
 UP tokens were previously known as Unlock Discount Tokens (UDT).
 
