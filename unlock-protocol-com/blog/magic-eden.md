@@ -16,4 +16,4 @@ To streamline the purchase process, Unlock Protocol developed a backend API that
 
 This partnership is more than just a technical integration; it's a shift in how NFTs are used for community engagement and membership models. By combining the strengths of Unlock Protocol's membership and subscription smart contract functionality and Magic Eden's Launchpad, we're opening up new opportunities for creators and communities to connect in novel and exciting ways.
 
-For projects looking to explore this further, jump into the [Unlock Protocol Discord](https://discord.unlock-protocol.com)!
+For projects looking to explore this further, jump into the [Unlock Protocol Telegram](https://t.me/unlockprotocol)!

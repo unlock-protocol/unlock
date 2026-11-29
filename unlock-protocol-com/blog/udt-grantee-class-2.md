@@ -28,7 +28,7 @@ Marty is integrating Unlock with his existing music streaming platform. [Poolsui
 
 ---
 
-We can’t wait to see how these grantees bring their visions to life and will keep our community posted on their progress. If you’d like to follow along, be sure to [join our Discord](https://discord.gg/Ah6ZEJyTDp) as our grantees will be hanging out in the community!
+We can’t wait to see how these grantees bring their visions to life and will keep our community posted on their progress. If you’d like to follow along, be sure to [join our Telegram](https://t.me/unlockprotocol) as our grantees will be hanging out in the community!
 
 # Curious About the Grant Program?
 

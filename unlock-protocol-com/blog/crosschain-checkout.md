@@ -10,7 +10,7 @@ It is now obvious that L2 (and side-chains before that) represent a required ste
 
 This, however, also brings a new challenge for users: their wallets need to have tokens on each and every network they wish to use to transact. This meant a lot of manual bridging and a lot of headaches.
 
-Today, the Unlock Labs team is excited to announce, in partnership with [Decent.xyz](http://decent.xyz), a whole new feature in our “checkout” tool: the ability to make **cross-chain purchases**. 
+Today, the Unlock Labs team is excited to announce, in partnership with [Decent.xyz](http://decent.xyz), a whole new feature in our “checkout” tool: the ability to make **cross-chain purchases**.
 
 ## What is Unlock’s checkout?
 
@@ -25,11 +25,11 @@ The [Unlock checkout](https://docs.unlock-protocol.com/tools/checkout/) is an in
 
 and several more features that make it easy for developers to integrate memberships or subscriptions into their onchain applications.
 
-Unlock has now partnered with the team at [Decent](https://decent.xyz) to introduce “**cross-chain checkout**”. 
+Unlock has now partnered with the team at [Decent](https://decent.xyz) to introduce “**cross-chain checkout**”.
 
 ## What is cross-chain checkout?
 
-This new feature lets users send transactions from the chain of *their* choice to a different network on which a membership smart contract has been deployed. This is a major unlock (haha) to provide a better user experience. **Users do not have to bridge tokens, or even configure their wallets for that new chain**.
+This new feature lets users send transactions from the chain of _their_ choice to a different network on which a membership smart contract has been deployed. This is a major unlock (haha) to provide a better user experience. **Users do not have to bridge tokens, or even configure their wallets for that new chain**.
 
 What to try it out by yourself on a live demo? [Use this checkout link.](https://app.unlock-protocol.com/checkout?id=cf572b45-5799-4e0d-9dce-d7f741063a5e)
 
@@ -41,4 +41,4 @@ Cross-chain checkout empowers me to use the tokens I do have to purchase the mem
 
 When I click purchase, Unlock and Decent are integrated to transparently handle all of the bridging and exchange needed to make this transaction as seamless as possible. (As you can imagine, this does have a slight gas cost and behind-the-scenes bridging time. For L2s like Arbitrum or Base, this takes less than one minute.)
 
-At Unlock, we believe that to bring web3 to the masses, we need to remove friction wherever possible, and we’re really proud of this new feature! Please, [let us know what features](https://discord.unlock-protocol.com/) you would want to see being added to the Unlock checkout!
+At Unlock, we believe that to bring web3 to the masses, we need to remove friction wherever possible, and we’re really proud of this new feature! Please, [let us know what features](https://t.me/unlockprotocol) you would want to see being added to the Unlock checkout!

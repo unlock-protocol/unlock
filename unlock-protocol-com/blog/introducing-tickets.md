@@ -54,6 +54,6 @@ protocol to add even more, the possibilities will become endless.
 
 ## Learn more
 
-We're building Unlock in the open. You can always say hello in our [Discord](https://discord.gg/Ah6ZEJyTDp), join
+We're building Unlock in the open. You can always say hello in our [Telegram](https://t.me/unlockprotocol), join
 us on our [Github project](https://github.com/unlock-protocol/unlock/) or reach out at
 [hello@unlock-protocol.com](mailto:hello@unlock-protocol.com). We would love to hear from you.

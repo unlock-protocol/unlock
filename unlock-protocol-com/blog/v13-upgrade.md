@@ -38,4 +38,4 @@ If you are a lock manager, you will need to upgrade your lock contract to take a
 
 **What if I find an issue or bug in the Unlock Protocol v13 upgrade?**
 
-Please [open an issue on Github](https://github.com/unlock-protocol/unlock) or [tell us in Discord](https://discord.unlock-protocol.com/)!
+Please [open an issue on Github](https://github.com/unlock-protocol/unlock) or [tell us in Telegram](https://t.me/unlockprotocol)!
