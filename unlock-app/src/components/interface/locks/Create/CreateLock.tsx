@@ -4,6 +4,7 @@ import { networks } from '@unlock-protocol/networks'
 import { Button } from '@unlock-protocol/ui'
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import { assertLockDeploymentEnabled } from '~/utils/networks'
 import { ToastHelper } from '@unlock-protocol/ui'
 import {
   ONE_DAY_IN_SECONDS,
@@ -80,6 +81,7 @@ export const CreateLockSteps = () => {
       expirationDuration,
       network,
     }: LockFormProps) => {
+      assertLockDeploymentEnabled(network)
       const walletService = await getWalletService(network)
       const expirationInSeconds = Math.ceil(
         (expirationDuration as number) * ONE_DAY_IN_SECONDS

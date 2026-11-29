@@ -19,6 +19,7 @@ import { TransactionDetails } from '../event/NewEvent'
 import { locksmith } from '~/config/locksmith'
 import { formDataToMetadata } from '~/components/interface/locks/metadata/utils'
 import { networks } from '@unlock-protocol/networks'
+import { assertLockDeploymentEnabled } from '~/utils/networks'
 import { LockDeploying } from '../event/LockDeploying'
 import { config } from '~/config/app'
 import { useAuthenticate } from '~/hooks/useAuthenticate'
@@ -492,6 +493,7 @@ export default function AddEventsToCollectionDrawer({
   const handleEventCreationAndAddition = async (eventData: NewEventForm) => {
     setIsSubmitting(true)
     try {
+      assertLockDeploymentEnabled(eventData.network)
       // First create the event with pending status
       const { data: newEvent } = await locksmith.saveEventData({
         data: {

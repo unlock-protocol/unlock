@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react'
 import { ONE_DAY_IN_SECONDS, UNLIMITED_KEYS_COUNT } from '~/constants'
 import networks from '@unlock-protocol/networks'
+import { assertLockDeploymentEnabled } from '~/utils/networks'
 import { ToastHelper } from '@unlock-protocol/ui'
 import { useMutation } from '@tanstack/react-query'
 import { CreateLockForm } from '~/components/interface/locks/Create/elements/CreateLockForm'
@@ -29,6 +30,7 @@ export const Deploy: React.FC = () => {
       keyPrice: string
     }) => {
       setFormData(values)
+      assertLockDeploymentEnabled(values.network)
       const walletService = await getWalletService(values.network)
       const expirationInSeconds = Math.ceil(
         (values.expirationDuration as number) * ONE_DAY_IN_SECONDS
