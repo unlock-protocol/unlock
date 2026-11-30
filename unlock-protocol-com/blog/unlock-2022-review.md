@@ -47,6 +47,6 @@ The most visible places where Locksmiths engage with the project and each other 
 
 The new year is underway, and Unlock is hitting the ground running! There are a number of exciting cross-chain initiatives already in flight, we'll be at all the big web3 events and hackathons starting with ETHDenver next month, and the core team is rested and ready to keep pushing things forward in 2023.
 
-If you haven't swung by the [Discord](https://discord.unlock-protocol.com) in a while, might be a good time to check in. There are exciting projects and conversations happening every day. Won't you swing by?
+If you haven't swung by the [Telegram](https://t.me/unlockprotocol) in a while, might be a good time to check in. There are exciting projects and conversations happening every day. Won't you swing by?
 
 That’s a wrap! Thanks for a great 2022, and looking forward to seeing you throughout 2023!

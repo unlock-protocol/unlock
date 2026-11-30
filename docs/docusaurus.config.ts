@@ -170,10 +170,6 @@ const config: Config = {
           title: 'Community',
           items: [
             {
-              label: 'Discord',
-              href: 'https://discord.unlock-protocol.com/',
-            },
-            {
               label: 'Twitter',
               href: 'https://twitter.com/UnlockProtocol',
             },

@@ -36,14 +36,9 @@ developers building applications on Unlock.
 There is a search bar in the top nav where you can use key words to quickly
 navigate the docs site and quickly find the resources you're looking for.
 
-## Discord Server
+## GitHub
 
-We have a thriving community at Unlock Protocol and our
-[Discord](https://discord.unlock-protocol.com/) server is the hub. When you
-first land there be sure to drop into the lobby and hit the "Unlock Discord"
-button where you can claim your Unlock Membership and gain access to the rest
-of our channels. If you have any technical implementation questions you'll find
-our #developers channel is the place to be. Both our core engineering team, mods,
-developer relations, along with seasoned Unlock members are usually very
-responsive and ready to answer your questions. Most of the time you can do a
-search in this channel and find some answers you're looking for.
+If you have any technical implementation questions, or if you think you found a
+bug, please [open an issue](https://github.com/unlock-protocol/unlock/issues) on
+our GitHub repository. You can also search existing issues to find the answers
+you're looking for.

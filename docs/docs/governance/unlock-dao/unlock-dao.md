@@ -47,7 +47,7 @@ A proposal is code that will be executed by the Timelock smart contract if it ha
 
 At this point, _anyone_ can make a proposal by submitting it to the DAO contract. The [Tally UI](https://www.tally.xyz/gov/unlock-protocol) offers an easy way to make these proposals, but you are welcome to use any other relevant tool as well.
 
-Given how much scrutiny is expected by voters, we strongly advise anyone who intends to make a proposal to advertise it _before_ submitting it to raise as much awareness as possible and give enough time to make a decision. This can happen on [Discord](https://discord.unlock-protocol.com/), or any other place where community members and delegates are expected to be able to ask questions and get answers.
+Given how much scrutiny is expected by voters, we strongly advise anyone who intends to make a proposal to advertise it _before_ submitting it to raise as much awareness as possible and give enough time to make a decision. This can happen in any place where community members and delegates are expected to be able to ask questions and get answers.
 
 Finally, in the interest of transparency, you should consider submitting a Pull Request that includes the details of your proposal. This will make it easier for DAO members to test your proposal's code, as well as verify that it performs what it has been intended for. Please [check past proposals](https://github.com/unlock-protocol/unlock/tree/master/governance/proposals) to get a good idea of what is expected. You will also find helpers in this code to execute cross-chain proposals for example\!
 

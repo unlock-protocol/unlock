@@ -28,7 +28,7 @@ Want to try it out? Head over to [https://viaheadline.xyz](https://viaheadline.x
 
 ## Connect with others using Headline
 
-Connect here in the [Unlock Discord #headline channel](https://discord.gg/UQPUgfsqYs).
+Connect here in the [Unlock Telegram #headline channel](https://t.me/unlockprotocol).
 
 ## Screenshots of Headline
 

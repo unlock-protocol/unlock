@@ -1,10 +1,10 @@
 ---
-title: "Unlock Labs Feature Announcement: Gitcoin Passport Hook"
-subtitle: ""
-authorName: "Unlock Labs team"
-publishDate: "Tue Apr 16 2024 23:56:52 GMT+0000 (Coordinated Universal Time)"
-description: "Unlock Labs integrates Gitcoin Passport scores to enhance trust and sybil resistance."
-image: "/images/blog/unlock-labs-feature-announcement--gitcoin-passport-hook/30955e598e1ddc85d4b1a8a3bfeb5b68.jpg"
+title: 'Unlock Labs Feature Announcement: Gitcoin Passport Hook'
+subtitle: ''
+authorName: 'Unlock Labs team'
+publishDate: 'Tue Apr 16 2024 23:56:52 GMT+0000 (Coordinated Universal Time)'
+description: 'Unlock Labs integrates Gitcoin Passport scores to enhance trust and sybil resistance.'
+image: '/images/blog/unlock-labs-feature-announcement--gitcoin-passport-hook/30955e598e1ddc85d4b1a8a3bfeb5b68.jpg'
 ---
 
 ![Unlock Labs Feature Announcement: Gitcoin Passport Hook](https://storage.googleapis.com/papyrus_images/30955e598e1ddc85d4b1a8a3bfeb5b68.jpg)
@@ -24,4 +24,4 @@ image: "/images/blog/unlock-labs-feature-announcement--gitcoin-passport-hook/309
         <a href="https://www.youtube.com/watch?v=z8WEpXsdbJg">
           <img src="/images/blog/unlock-labs-feature-announcement--gitcoin-passport-hook/play.png" class="play">
         </a>
-      </div></div><p><em>For any questions or further information, visit the Unlock Discord at </em><a target="_blank" rel="noopener noreferrer nofollow ugc" class="dont-break-out" href="https://discord.unlock-protocol.com"><em>https://discord.unlock-protocol.com</em></a><em> or check out our Warpcast channel at </em><a target="_blank" rel="noopener noreferrer nofollow ugc" class="dont-break-out" href="https://warpcast.com/~/channel/unlock-protocol"><em>https://warpcast.com/~/channel/unlock-protocol</em></a><em>.</em></p><p></p><p></p><p></p>
+      </div></div><p><em>For any questions or further information, visit the Unlock Discord at </em><a target="_blank" rel="noopener noreferrer nofollow ugc" class="dont-break-out" href="https://t.me/unlockprotocol"><em>https://t.me/unlockprotocol</em></a><em> or check out our Warpcast channel at </em><a target="_blank" rel="noopener noreferrer nofollow ugc" class="dont-break-out" href="https://warpcast.com/~/channel/unlock-protocol"><em>https://warpcast.com/~/channel/unlock-protocol</em></a><em>.</em></p><p></p><p></p><p></p>

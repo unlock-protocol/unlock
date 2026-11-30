@@ -47,13 +47,6 @@ body:
       description: Please enter the page for your LinkedIn profile
       placeholder: ex. https://www.linkedin.com/company/unlock-protocol/
   - type: input
-    id: discord
-    attributes:
-      label: Discord handle
-      description: Your Discord handle (make sure you join the [Unlock Discord server](https://discord.unlock-protocol.com/))
-    validations:
-      required: true
-  - type: input
     id: duration
     attributes:
       label: Completion time

@@ -42,4 +42,4 @@ Great news — you can now define a custom slug for your events page. Instead of
 
 ## What if I find an issue or bug in new event page redesign?
 
-Please [open an issue on Github](https://github.com/unlock-protocol/unlock) or tell us [in the Discord](https://discord.unlock-protocol.com/) and we'll fix it ASAP.
+Please [open an issue on Github](https://github.com/unlock-protocol/unlock) or tell us [in the Telegram](https://t.me/unlockprotocol) and we'll fix it ASAP.
