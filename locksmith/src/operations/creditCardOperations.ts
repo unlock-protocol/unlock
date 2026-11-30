@@ -5,6 +5,8 @@ import { MIN_PAYMENT_STRIPE_CREDIT_CARD } from '../utils/constants'
 import * as lockSettingOperations from './lockSettingOperations'
 import * as pricingOperations from './pricingOperations'
 import { getWeb3Service } from '../initializers'
+import networks from '@unlock-protocol/networks'
+import { isNetworkProcessingDisabled } from '../utils/disabledNetworks'
 
 /**
  * Check if credit card is enabled for a specific lock
@@ -24,6 +26,13 @@ export const getCreditCardEnabledStatus = async ({
   creditCardEnabled: boolean
   reason?: string
 }> => {
+  if (isNetworkProcessingDisabled(network)) {
+    return {
+      creditCardEnabled: false,
+      reason: `Processing is disabled on ${networks[network]?.name || network}`,
+    }
+  }
+
   const fulfillmentDispatcher = new Dispatcher()
 
   // Checks the DB + Stripe's API, but this should return false the most often

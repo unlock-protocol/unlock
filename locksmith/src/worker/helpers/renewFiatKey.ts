@@ -6,6 +6,7 @@ import { Charge, KeyRenewal, KeySubscription } from '../../models'
 import stripe from '../../config/stripe'
 import { Op } from 'sequelize'
 import { getWeb3Service } from '../../initializers'
+import { isNetworkProcessingDisabled } from '../../utils/disabledNetworks'
 
 interface RenewKeyReturned {
   keyId?: string
@@ -33,6 +34,17 @@ export async function renewFiatKey({
       keyId,
       network,
       lockAddress,
+    }
+
+    if (isNetworkProcessingDisabled(network)) {
+      logger.info(
+        `Processing is disabled on ${network}, not renewing key ${keyId} on ${lockAddress}`
+      )
+      return {
+        keyId,
+        lockAddress,
+        network,
+      }
     }
 
     const { stripeEnabled, stripeAccount } = await getStripeConnectForLock(

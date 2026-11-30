@@ -8,6 +8,7 @@ import config from '../config/config'
 import executeAndRetry from './retries'
 import normalizer from '../utils/normalizer'
 import { getWeb3Service } from '../initializers'
+import { assertNetworkProcessingEnabled } from '../utils/disabledNetworks'
 
 interface KeyToGrant {
   recipient: string
@@ -402,6 +403,7 @@ export default class Dispatcher {
     cb?: (error: any, hash: string | null) => Promise<unknown>
   ) {
     const { network, lockAddress, owner, data, keyManager, referrer } = options
+    assertNetworkProcessingEnabled(network)
     const walletService = new WalletService(networks)
 
     // get any purchaser, as a specific address is not required here.
@@ -435,6 +437,7 @@ export default class Dispatcher {
     lockAddress: string,
     keyId: string
   ) {
+    assertNetworkProcessingEnabled(network)
     const walletService = new WalletService(networks)
 
     // Get any purchaser, as the address does not matter
@@ -473,6 +476,7 @@ export default class Dispatcher {
     network: number,
     callback: (error: any, hash: string | null) => Promise<void>
   ) {
+    assertNetworkProcessingEnabled(network)
     const walletService = new WalletService(networks)
 
     // Get a purchaser that is a key granter!
@@ -513,6 +517,7 @@ export default class Dispatcher {
     data: string,
     callback: (error: any, hash: string | null) => Promise<unknown>
   ) {
+    assertNetworkProcessingEnabled(network)
     const walletService = new WalletService(networks)
     // get any purchaser here as the address does not matter
     const [provider, wallet] = await Promise.all([
@@ -542,6 +547,7 @@ export default class Dispatcher {
     network: number,
     cb?: any
   ) {
+    assertNetworkProcessingEnabled(network)
     const walletService = new WalletService(networks)
 
     // Get a purchaser that is a key granter
@@ -594,6 +600,7 @@ export default class Dispatcher {
     options: Parameters<InstanceType<typeof WalletService>['createLock']>[0],
     callback: (error: any, hash: string | null) => Promise<void> | void
   ) {
+    assertNetworkProcessingEnabled(network)
     // purchaser does not matter here
     const [provider, wallet] = await Promise.all([
       getProviderForNetwork(network),
@@ -630,6 +637,7 @@ export default class Dispatcher {
     purchase: any,
     purchaseData: any
   ) {
+    assertNetworkProcessingEnabled(network)
     const walletService = new WalletService(networks)
     // get any purchaser, as the sender of this transaction does not matter
     const [provider, wallet] = await Promise.all([

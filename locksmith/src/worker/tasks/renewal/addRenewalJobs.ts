@@ -4,6 +4,7 @@ import { ethers } from 'ethers'
 import config from '../../../config/config'
 import { getRenewalKeys } from '../../taskUtils/getRenewalKeys'
 import normalizer from '../../../utils/normalizer'
+import { isNetworkProcessingDisabled } from '../../../utils/disabledNetworks'
 
 export const createAddRenewalJobs = (start: number, end: number) => {
   const addRenewalJobs: Task = async (_, helper) => {
@@ -13,6 +14,10 @@ export const createAddRenewalJobs = (start: number, end: number) => {
       }
 
       if (network.id === 31337) {
+        continue
+      }
+
+      if (isNetworkProcessingDisabled(network.id)) {
         continue
       }
 
