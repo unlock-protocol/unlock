@@ -7,6 +7,7 @@ import Dispatcher from '../../fulfillment/dispatcher'
 import logger from '../../logger'
 import { getDefiLlamaPrice } from '../../operations/pricingOperations'
 import { getWeb3Service } from '../../initializers'
+import { isNetworkProcessingDisabled } from '../../utils/disabledNetworks'
 
 // multiply factor to increase precision for gas calculations
 const BASE_POINT_ACCURACY = 1000
@@ -161,6 +162,13 @@ export async function renewKey({
       network,
       keyId,
       lockAddress,
+    }
+
+    if (isNetworkProcessingDisabled(network)) {
+      logger.info(
+        `Processing is disabled on ${network}, not renewing key ${keyId} on ${lockAddress}`
+      )
+      return renewalInfo
     }
 
     const { shouldRenew, gasRefund, error } = await isWorthRenewing(

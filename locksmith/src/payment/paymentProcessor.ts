@@ -15,6 +15,7 @@ import { getSettings } from '../operations/lockSettingOperations'
 import logger from '../logger'
 import { Op, Sequelize } from 'sequelize'
 import { createPricingForPurchase } from '../utils/pricing'
+import { assertNetworkProcessingEnabled } from '../utils/disabledNetworks'
 
 export class PaymentProcessor {
   keyPricer: KeyPricer
@@ -85,6 +86,7 @@ export class PaymentProcessor {
     data?: (string | null)[] | null,
     referrers?: (string | null)[] | null
   ) {
+    assertNetworkProcessingEnabled(network)
     const pricing = await createPricingForPurchase({
       lockAddress: lock,
       recipients,
@@ -290,6 +292,7 @@ export class PaymentProcessor {
     referrers: (string | null)[]
     data: (string | null)[]
   }) {
+    assertNetworkProcessingEnabled(network)
     const pricing = await createPricingForPurchase({
       lockAddress,
       recipients,
