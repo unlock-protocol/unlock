@@ -5,7 +5,7 @@ import Dispatcher, {
   getPurchaser,
 } from '../../src/fulfillment/dispatcher'
 import config from '../../src/config/config'
-import { vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 const lockAddress = '0x5Cd3FC283c42B4d5083dbA4a6bE5ac58fC0f0267'
 const recipient = '0xAaAdEED4c0B861cB36f4cE006a9C90BA2E43fdc2'
 
@@ -130,6 +130,65 @@ describe('Dispatcher', () => {
       )
     })
   })
+  describe('networks without processing', () => {
+    const disabledNetwork = 8453
+
+    beforeEach(() => {
+      vi.clearAllMocks()
+    })
+
+    it('does not send any transaction', async () => {
+      expect.assertions(9)
+      const dispatcher = new Dispatcher()
+      const error = /Processing is disabled/
+
+      await expect(
+        dispatcher.purchaseKey({
+          lockAddress,
+          owner: recipient,
+          network: disabledNetwork,
+        })
+      ).rejects.toThrow(error)
+      await expect(
+        dispatcher.renewMembershipFor(disabledNetwork, lockAddress, '1')
+      ).rejects.toThrow(error)
+      await expect(
+        dispatcher.grantKeyExtension(lockAddress, 1, disabledNetwork, vi.fn())
+      ).rejects.toThrow(error)
+      await expect(
+        dispatcher.extendKey(lockAddress, '1', disabledNetwork, '0x')
+      ).rejects.toThrow(error)
+      await expect(
+        dispatcher.grantKeys(
+          lockAddress,
+          [{ recipient }],
+          disabledNetwork,
+          vi.fn()
+        )
+      ).rejects.toThrow(error)
+      await expect(
+        dispatcher.createLockContract(
+          disabledNetwork,
+          { name: 'lock', creator: recipient } as any,
+          vi.fn()
+        )
+      ).rejects.toThrow(error)
+      await expect(
+        dispatcher.buyWithCardPurchaser(
+          disabledNetwork,
+          lockAddress,
+          [recipient],
+          {},
+          {},
+          []
+        )
+      ).rejects.toThrow(error)
+
+      expect(mockWalletService.connect).not.toHaveBeenCalled()
+      expect(mockWalletService.grantKeys).not.toHaveBeenCalled()
+    })
+  })
+
   describe('purchasers (local signer only, no Defender)', () => {
     const localPurchaserAddress = new Wallet(config.purchaserCredentials)
       .address

@@ -12,6 +12,7 @@ import { EVENT_CASTER_ADDRESS } from '../utils/constants'
 import { LockMetadata } from '../models'
 import logger from '../logger'
 import { getWeb3Service } from '../initializers'
+import { assertNetworkProcessingEnabled } from '../utils/disabledNetworks'
 
 const DEFAULT_NETWORK = isProduction ? 8453 : 84532 // Base or Base Sepolia
 
@@ -54,6 +55,7 @@ export const deployLockForEventCaster = async ({
   imageUrl: string
   description?: string | null
 }) => {
+  assertNetworkProcessingEnabled(DEFAULT_NETWORK)
   const [provider, wallet] = await Promise.all([
     getProviderForNetwork(DEFAULT_NETWORK),
     getPurchaser({ network: DEFAULT_NETWORK }),
@@ -219,6 +221,7 @@ export const mintNFTForRsvp = async ({
   id: number
   owner: string
 }> => {
+  assertNetworkProcessingEnabled(contract.network)
   // Get the recipient
 
   const [provider, wallet] = await Promise.all([

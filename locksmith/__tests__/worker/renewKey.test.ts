@@ -189,6 +189,16 @@ describe('renewKey', () => {
     })
   })
 
+  describe('networks without processing', () => {
+    it('should not renew and should not ask for a retry', async () => {
+      expect.assertions(2)
+      mockGetLockContract.mockClear()
+      const renewal = await renewKey({ network: 8453, keyId, lockAddress })
+      expect(renewal).toEqual({ network: 8453, keyId, lockAddress })
+      expect(mockGetLockContract).not.toHaveBeenCalled()
+    })
+  })
+
   describe('renewal works', () => {
     it('should renew a key properly', async () => {
       expect.assertions(2)
