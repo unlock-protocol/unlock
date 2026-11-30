@@ -34,6 +34,6 @@ Want to go into the details and see a step-by-step walkthrough? Check out the Un
 
 ![airdrop guide](/images/blog/email-airdrop-nft/airdrop-guide-thumbnail-min.png)
 
-We're excited to continue to support users of the protocol by consistently adding new features to the tools available. Be sure to join the [Discord](https://discord.unlock-protocol.com/) server and subscribe to our newsletter for updates if you haven't already.
+We're excited to continue to support users of the protocol by consistently adding new features to the tools available. Be sure to join the [Telegram](https://t.me/unlockprotocol) server and subscribe to our newsletter for updates if you haven't already.
 
 _Note: Angela Steffens contributed to this blog post_

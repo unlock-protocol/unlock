@@ -21,8 +21,8 @@ const UpgradeHooksAlert = () => {
         <Icon size={20} icon={AlertIcon} />
       </div>
       <span className="text-sm text-brand-dark">
-        If you are using any hooks on the contract, please reach out in discord
-        community before upgrading to ensure the compatibility.
+        If you are using any hooks on the contract, please check their
+        compatibility before upgrading.
       </span>
     </div>
   )

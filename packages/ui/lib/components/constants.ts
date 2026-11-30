@@ -3,7 +3,6 @@ import { AxiosError } from 'axios'
 import { IconType } from 'react-icons'
 import {
   BsGithub as GithubIcon,
-  BsDiscord as DiscordIcon,
   BsTwitter as TwitterIcon,
 } from 'react-icons/bs'
 interface SocialLinkProps {
@@ -15,10 +14,6 @@ export const SOCIAL_LINKS: SocialLinkProps[] = [
   {
     url: 'https://github.com/unlock-protocol',
     icon: GithubIcon,
-  },
-  {
-    url: 'https://discord.unlock-protocol.com/',
-    icon: DiscordIcon,
   },
   {
     url: 'https://twitter.com/UnlockProtocol',

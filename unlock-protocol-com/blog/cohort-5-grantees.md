@@ -49,7 +49,7 @@ The VCA Residency vision is to democratise the access to knowledge and give free
 
 ### Are you ready to join our Grantees?
 
-We’re excited to have such insightful projects in our grant program and are wishing our grantees all the best as they bring their visions to life. If you’d like to join our Discord to connect with our grantees about their projects or explore some ideas of your own, please [join us here](https://discord.gg/Ah6ZEJyTDp).
+We’re excited to have such insightful projects in our grant program and are wishing our grantees all the best as they bring their visions to life. If you’d like to join our Discord to connect with our grantees about their projects or explore some ideas of your own, please [join us here](https://t.me/unlockprotocol).
 
 AND if you already have an idea for an integration using Unlock, please submit your project [proposal here](https://share.hsforms.com/1gAdLgNOESNCWJ9bJxCUAMwbvg22).
 

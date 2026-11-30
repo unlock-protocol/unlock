@@ -87,10 +87,6 @@ const MENU = {
           title: '',
           options: [
             {
-              title: 'Discuss',
-              url: 'https://discord.unlock-protocol.com',
-            },
-            {
               title: 'Vote',
               url: 'https://www.tally.xyz/gov/unlock-protocol',
             },

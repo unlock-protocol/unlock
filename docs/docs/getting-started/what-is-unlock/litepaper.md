@@ -316,12 +316,6 @@ Information about when and where to participate in future hackathons can be foun
 
 The Unlock Protocol Github repositories can be found at [https://github.com/unlock-protocol/](https://github.com/unlock-protocol/).
 
-### Community / Discord
-
-At Unlock, our [Discord](https://discord.unlock-protocol.com/) server is the central place for members, developers, creators, grantees, and others who are curious about Unlock. Developers and creators of all levels are welcome to ask questions and to participate in the community discussion.
-
-The Unlock Protocol Discord server can be found via a link at [https://discord.unlock-protocol.com](https://discord.unlock-protocol.com/).
-
 ## Unlock Protocol governance
 
 The [Unlock DAO](../../governance/unlock-dao/) is the community of [Unlock Protocol Token (UP)](../../governance/unlock-dao-tokens/) holders governing Unlock Protocol.

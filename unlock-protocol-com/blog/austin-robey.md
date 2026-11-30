@@ -25,6 +25,6 @@ What that let me turn the mic over to Austin to talk about his new role, and his
 
 > We’re still in the very early stages of a new Web 3.0 era for creators and communities. In my role, I’ll be helping tell the story of Unlock, its capabilities, and onboarding great communities to showcase the transformative power of the protocol.
 
-> If you’d like to connect, I’d love to hear what you are working on. Feel free to reach me at [austin@unlock-protocol.com](mailto:austin@unlock-protocol.com) or in the [Unlock Discord](https://discord.gg/N5y68jAvKF).
+> If you’d like to connect, I’d love to hear what you are working on. Feel free to reach me at [austin@unlock-protocol.com](mailto:austin@unlock-protocol.com) or in the [Unlock Telegram](https://t.me/unlockprotocol).
 
 Also, 👋 if you’re in the Oregon area, come say Hi to Austin and I at [Eth Portland 2021](https://2021.ethportland.com/).

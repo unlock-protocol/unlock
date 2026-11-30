@@ -50,7 +50,7 @@ An example of a lock with 5 minute renewal time below getting extended every 5 m
 
 ### Documentation
 
-- Community & Support: [Join the Unlock Discord](https://discord.unlock-protocol.com/)
+- Community & Support: [Join the Unlock Telegram](https://t.me/unlockprotocol)
 
 - Developer documentation: [Recurring Memberships](https://docs.unlock-protocol.com/unlock/creators/recurring-memberships)
 

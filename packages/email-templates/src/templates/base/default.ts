@@ -361,17 +361,6 @@ export const base = `<!DOCTYPE html>
                           </td>
                           <td>
                             <a
-                              href="https://discord.unlock-protocol.com/"
-                              target="_blank"
-                              ><img
-                                src="{{inlineImage 'discord.png'}}"
-                                width="24"
-                                height="24"
-                                alt="Discord"
-                            /></a>
-                          </td>
-                          <td>
-                            <a
                               href="https://twitter.com/UnlockProtocol"
                               target="_blank"
                               ><img

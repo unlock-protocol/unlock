@@ -52,6 +52,6 @@ We review all applications on a monthly basis. You’ll get a notification when 
 
 Each grantee will get a token grant that vests monthly starting 12 months from the start of the grant period. Once the project is completed, the vested funds will be delivered by smart contract, and the rest of the funds will be delivered each month until the end of the grant period.
 
-Want to learn a bit more about Unlock? [Join us in the Discord Channel](https://discord.gg/ByZjth3P) or check out the [developer documentation](https://docs.unlock-protocol.com/) for ideas.
+Want to learn a bit more about Unlock? [Join us in the Telegram Channel](https://t.me/unlockprotocol) or check out the [developer documentation](https://docs.unlock-protocol.com/) for ideas.
 
 Congratulations to all of the grantees, and thanks again for supporting Unlock!

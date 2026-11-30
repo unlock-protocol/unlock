@@ -30,4 +30,4 @@ Mint price to send a gift of hongbao is 1 MATIC (right around a dollar at todayâ
 
 **If you would like to gift a web3-powered red packet to someone this year, please visit: [https://red-packet.unlock-protocol.com](https://red-packet.unlock-protocol.com).**
 
-_As always, if you have any questions, please let us know in the [Discord](https://discord.unlock-protocol.com)._
+_As always, if you have any questions, please let us know in the [Telegram](https://t.me/unlockprotocol)._

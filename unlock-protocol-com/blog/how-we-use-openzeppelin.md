@@ -60,5 +60,5 @@ To learn more or get in touch, feel free to reach out to the team, try out our d
 - Docs: [docs.unlock-protocol.com](https://docs.unlock-protocol.com/)
 - Blog: [unlock-protocol.com/blog](https://unlock-protocol.com/blog/)
 - twitter [twitter.com/UnlockProtocol](https://twitter.com/UnlockProtocol)
-- discord: [discord.gg/Ah6ZEJyTDp](https://discord.gg/Ah6ZEJyTDp)
+- discord: [Telegram.gg/Ah6ZEJyTDp](https://t.me/unlockprotocol)
 - email: hello@unlock-protocol.com
