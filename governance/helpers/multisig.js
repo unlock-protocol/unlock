@@ -13,7 +13,6 @@ const { log } = require('./logger')
 // custom services URL for network not supported by Safe
 const safeServiceURLs = {
   324: 'https://safe-transaction-zksync.safe.global/api',
-  1101: 'https://safe-transaction-zkevm.safe.global/api',
 }
 
 const prodSigners = [
