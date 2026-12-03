@@ -1,8 +1,8 @@
-// ABOUTME: Tests for the withdraw tool's pure helpers: shard lookup and withdraw-variant resolution.
+// ABOUTME: Tests for the withdraw tool's pure helpers: shard lookup and version→withdraw-variant resolution.
 // ABOUTME: Run with `node --test withdraw/lib.test.mjs`.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { shardFor, resolveWithdraw, WITHDRAW_VARIANTS } from './lib.mjs'
+import { shardFor, variantForVersion } from './lib.mjs'
 
 test('shardFor keys on the first address byte, lower-cased', () => {
   assert.equal(shardFor('0xD4e591519425C0180f38b0064d362679C432196e'), 'd4.json')
@@ -14,28 +14,28 @@ test('shardFor rejects non-addresses', () => {
   assert.throws(() => shardFor('0x123'))
 })
 
-test('resolveWithdraw prefers the richest variant the bytecode exposes', () => {
-  // A v15-style lock exposes withdraw(address,address,uint256).
-  const v15 = resolveWithdraw('0x6080...d9caed12...f3fef3a3...')
-  assert.equal(v15.signature, 'withdraw(address,address,uint256)')
-  assert.equal(v15.recipient, true)
+test('variantForVersion maps each PublicLock era to its confirmed withdraw signature', () => {
+  // v12+ let the caller choose the recipient.
+  assert.equal(variantForVersion(15).signature, 'withdraw(address,address,uint256)')
+  assert.equal(variantForVersion(13).signature, 'withdraw(address,address,uint256)')
+  assert.equal(variantForVersion(12).signature, 'withdraw(address,address,uint256)')
+  // v5-v11 take (token, amount) and pay the beneficiary.
+  assert.equal(variantForVersion(11).signature, 'withdraw(address,uint256)')
+  assert.equal(variantForVersion(8).signature, 'withdraw(address,uint256)')
+  assert.equal(variantForVersion(6).signature, 'withdraw(address,uint256)')
+  assert.equal(variantForVersion(5).signature, 'withdraw(address,uint256)')
+  // v4 and earlier take only an amount.
+  assert.equal(variantForVersion(4).signature, 'withdraw(uint256)')
 })
 
-test('resolveWithdraw falls back to older signatures', () => {
-  // v9-v11: withdraw(address,uint256), no recipient choice.
-  const v9 = resolveWithdraw('0x...f3fef3a3...')
-  assert.equal(v9.signature, 'withdraw(address,uint256)')
-  assert.equal(v9.recipient, false)
-  // v4: withdraw(uint256) only.
-  const v4 = resolveWithdraw('0x...2e1a7d4d...')
-  assert.equal(v4.signature, 'withdraw(uint256)')
-  assert.equal(v4.token, false)
+test('variantForVersion returns null for an unreadable version', () => {
+  assert.equal(variantForVersion(0), null)
+  assert.equal(variantForVersion(undefined), null)
 })
 
-test('resolveWithdraw returns null when no known withdraw is present', () => {
-  assert.equal(resolveWithdraw('0xdeadbeef'), null)
-})
-
-test('every variant selector is 8 hex chars', () => {
-  for (const v of WITHDRAW_VARIANTS) assert.match(v.selector, /^[0-9a-f]{8}$/)
+test('variant capabilities are internally consistent', () => {
+  assert.equal(variantForVersion(13).recipient, true)
+  assert.equal(variantForVersion(8).recipient, false)
+  assert.equal(variantForVersion(8).token, true)
+  assert.equal(variantForVersion(4).token, false)
 })

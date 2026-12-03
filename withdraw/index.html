@@ -75,7 +75,8 @@
       <footer>
         Source and the full lock index:
         <a href="https://github.com/unlock-protocol/unlock/tree/master/withdraw">github.com/unlock-protocol/unlock</a>.
-        Withdrawal authority and the exact withdraw function are read from each lock on-chain.
+        The withdraw function is chosen from each lock's on-chain version, and every withdrawal is simulated
+        before you are asked to sign.
       </footer>
     </main>
 
@@ -83,21 +84,20 @@
     <script>
       // Inlined from lib.mjs (the canonical, tested spec alongside this file) so the page needs no module
       // loading and works from GitHub Pages, a local file, or IPFS with no supporting-file dependency.
-      const WITHDRAW_VARIANTS = [
-        { selector: 'd9caed12', signature: 'withdraw(address,address,uint256)', recipient: true, token: true },
-        { selector: 'f3fef3a3', signature: 'withdraw(address,uint256)', recipient: false, token: true },
-        { selector: '2e1a7d4d', signature: 'withdraw(uint256)', recipient: false, token: false },
-        { selector: '3ccfd60b', signature: 'withdraw()', recipient: false, token: false },
-      ]
+      const V_RECIPIENT = { signature: 'withdraw(address,address,uint256)', recipient: true, token: true }
+      const V_TOKEN = { signature: 'withdraw(address,uint256)', recipient: false, token: true }
+      const V_AMOUNT = { signature: 'withdraw(uint256)', recipient: false, token: false }
       function shardFor(address) {
         const a = String(address).toLowerCase()
         if (!/^0x[0-9a-f]{40}$/.test(a)) throw new Error(`not an address: ${address}`)
         return `${a.slice(2, 4)}.json`
       }
-      function resolveWithdraw(bytecode) {
-        const code = String(bytecode || '').toLowerCase()
-        for (const v of WITHDRAW_VARIANTS) if (code.includes(v.selector)) return v
-        return null
+      function variantForVersion(version) {
+        const v = Number(version)
+        if (!(v > 0)) return null
+        if (v >= 12) return V_RECIPIENT // withdraw(address,address,uint256)
+        if (v >= 5) return V_TOKEN // withdraw(address,uint256)
+        return V_AMOUNT // withdraw(uint256)
       }
 
       const CHAINS = {
@@ -111,6 +111,7 @@
       }
       const ZERO = '0x0000000000000000000000000000000000000000'
       const ABI = [
+        'function publicLockVersion() view returns (uint16)',
         'function tokenAddress() view returns (address)',
         'function beneficiary() view returns (address)',
         'function balanceOf(address) view returns (uint256)',
@@ -121,6 +122,7 @@
       const { ethers } = window
       const $ = (id) => document.getElementById(id)
       const status = (msg, cls = '') => ($('status').innerHTML = `<span class="${cls}">${msg}</span>`)
+      const errText = (e) => (e.shortMessage || e.message || String(e)).split('\n')[0]
 
       // A fresh provider per call: ethers v6 BrowserProvider caches the network it was built on, so reads throw
       // after the wallet switches chains. Rebuilding each time always targets the wallet's current chain.
@@ -153,15 +155,15 @@
         }
         status(`${entries.length} lock(s) found. Switch your wallet to a lock's network, then check its balance or withdraw.`)
         $('locks').innerHTML = ''
-        for (const [chainId, lock, name, currency] of entries) renderLock(chainId, lock, name, currency)
+        for (const [chainId, lock, name] of entries) renderLock(chainId, lock, name)
       }
 
-      function renderLock(chainId, lock, name, currency) {
+      function renderLock(chainId, lock, name) {
         const chain = CHAINS[chainId] || { name: chainId == null ? 'your wallet network' : `chain ${chainId}`, symbol: '' }
         const el = document.createElement('div')
         el.className = 'lock'
         el.innerHTML = `<h3>${name ? escapeHtml(name) : '(unnamed lock)'}</h3>
-          <div class="meta"><span class="pill">${chain.name}</span> <span class="mono">${lock}</span> · currency: ${escapeHtml(currency)}</div>
+          <div class="meta"><span class="pill">${chain.name}</span> <span class="mono">${lock}</span></div>
           <div class="row" style="margin-top:10px">
             <span class="bal meta">balance: —</span>
             <button class="secondary small" data-act="refresh">Check balance</button>
@@ -184,20 +186,22 @@
         }
       }
 
-      async function readBalance(lock) {
-        const provider = freshProvider()
-        const c = new ethers.Contract(lock, ABI, provider)
-        const token = await c.tokenAddress().catch(() => ZERO)
-        if (!token || token === ZERO) {
-          const bal = await provider.getBalance(lock)
-          const sym = (CHAINS[await currentChainId()] || {}).symbol || ''
-          return { token: ZERO, label: `${ethers.formatEther(bal)} ${sym}` }
+      // Every asset the lock actually holds — native and its configured token — not just the configured one.
+      // A lock priced in USDC can still hold native ETH, and that is what must be withdrawn.
+      async function readAssets(provider, lock) {
+        const assets = []
+        const native = await provider.getBalance(lock)
+        const sym = (CHAINS[await currentChainId()] || {}).symbol || 'native'
+        if (native > 0n) assets.push({ addr: ZERO, label: `${ethers.formatEther(native)} ${sym}` })
+        const tokenAddr = await new ethers.Contract(lock, ABI, provider).tokenAddress().catch(() => ZERO)
+        if (tokenAddr && tokenAddr !== ZERO) {
+          const erc = new ethers.Contract(tokenAddr, ABI, provider)
+          const [b, d, s] = await Promise.all([
+            erc.balanceOf(lock), erc.decimals().catch(() => 18), erc.symbol().catch(() => 'tokens'),
+          ])
+          if (b > 0n) assets.push({ addr: tokenAddr, label: `${ethers.formatUnits(b, d)} ${s}` })
         }
-        const erc = new ethers.Contract(token, ABI, provider)
-        const [bal, dec, sym] = await Promise.all([
-          erc.balanceOf(lock), erc.decimals().catch(() => 18), erc.symbol().catch(() => 'tokens'),
-        ])
-        return { token, label: `${ethers.formatUnits(bal, dec)} ${sym}` }
+        return assets
       }
 
       async function withBalance(el, chainId, lock) {
@@ -206,10 +210,10 @@
         if (!(await ensureChain(chainId))) return (note.innerHTML = `<span class="warn">Switch your wallet to ${CHAINS[chainId]?.name || chainId} to read this lock.</span>`)
         note.textContent = 'Reading…'
         try {
-          const { label } = await readBalance(lock)
-          el.querySelector('.bal').textContent = `balance: ${label}`
+          const assets = await readAssets(freshProvider(), lock)
+          el.querySelector('.bal').textContent = assets.length ? `balance: ${assets.map((a) => a.label).join(' + ')}` : 'balance: empty'
           note.textContent = ''
-        } catch (e) { note.innerHTML = `<span class="err">${(e.shortMessage || e.message || e).toString()}</span>` }
+        } catch (e) { note.innerHTML = `<span class="err">${errText(e)}</span>` }
       }
 
       async function withdraw(el, chainId, lock) {
@@ -218,39 +222,55 @@
         if (!(await ensureChain(chainId))) return (note.innerHTML = `<span class="warn">Switch your wallet to ${CHAINS[chainId]?.name || chainId} first.</span>`)
         try {
           const provider = freshProvider()
-          const variant = resolveWithdraw(await provider.getCode(lock))
-          if (!variant) return (note.innerHTML = '<span class="err">This lock exposes no recognised withdraw function.</span>')
           const c = new ethers.Contract(lock, ABI, provider)
-          const token = variant.token ? await c.tokenAddress().catch(() => ZERO) : ZERO
-          // Recipient-aware locks send to the caller; older locks send to the lock's beneficiary.
-          let dest = account
-          if (!variant.recipient) dest = (await c.beneficiary().catch(() => account)).toLowerCase()
-          const destNote = variant.recipient ? 'your connected wallet' : `the lock's beneficiary (${dest})`
-          if (!confirm(`Withdraw the full balance of this lock to ${destNote}?\n\nUsing ${variant.signature}. You will sign the transaction in your wallet.`)) return
+          const version = Number(await c.publicLockVersion().catch(() => 0))
+          const variant = variantForVersion(version)
+          if (!variant) return (note.innerHTML = '<span class="err">Could not read this lock\'s version.</span>')
+          const dest = variant.recipient ? account : (await c.beneficiary().catch(() => account)).toLowerCase()
+          const destNote = variant.recipient ? 'your wallet' : `the beneficiary (${dest})`
+          const assets = await readAssets(provider, lock)
+
+          // One withdraw call per asset the lock holds. v4 has no token argument, so a single withdraw() covers
+          // its configured currency.
+          let calls
+          if (variant.recipient) calls = assets.map((a) => ({ label: a.label, args: [a.addr, dest, 0n] }))
+          else if (variant.token) calls = assets.map((a) => ({ label: a.label, args: [a.addr, 0n] }))
+          else calls = [{ label: 'the lock balance', args: [0n] }]
+          if (!calls.length) return (note.innerHTML = '<span class="warn">Nothing to withdraw — the lock holds no balance.</span>')
+
           const iface = new ethers.Interface([`function ${variant.signature}`])
-          const args = variant.recipient ? [token, dest, 0n] : variant.token ? [token, 0n] : variant.signature === 'withdraw(uint256)' ? [0n] : []
-          const data = iface.encodeFunctionData('withdraw', args)
-          note.textContent = 'Confirm in your wallet…'
           const signer = await freshProvider().getSigner()
-          const tx = await signer.sendTransaction({ to: lock, data })
-          note.innerHTML = `Sent <span class="mono">${tx.hash}</span> — waiting…`
-          await tx.wait()
-          note.innerHTML = `<strong>Withdrawn</strong> to ${destNote}.`
+          for (const call of calls) {
+            const data = iface.encodeFunctionData('withdraw', call.args)
+            // Simulate read-only first so we never ask you to sign a reverting transaction.
+            try {
+              await provider.call({ from: account, to: lock, data })
+            } catch (e) {
+              note.innerHTML = `<span class="err">Withdraw of ${call.label} would revert: ${errText(e)}. Are you a manager of this lock?</span>`
+              continue
+            }
+            if (!confirm(`Withdraw ${call.label} to ${destNote}?\n\nUsing ${variant.signature}. You will sign in your wallet.`)) continue
+            note.textContent = 'Confirm in your wallet…'
+            const tx = await signer.sendTransaction({ to: lock, data })
+            note.innerHTML = `Sent <span class="mono">${tx.hash.slice(0, 14)}…</span> — waiting…`
+            await tx.wait()
+            note.innerHTML = `<strong>Withdrawn</strong> ${call.label} to ${destNote}.`
+          }
           withBalance(el, chainId, lock)
-        } catch (e) { note.innerHTML = `<span class="err">${(e.shortMessage || e.message || e).toString()}</span>` }
+        } catch (e) { note.innerHTML = `<span class="err">${errText(e)}</span>` }
       }
 
       function escapeHtml(s) {
         return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
       }
 
-      $('connect').onclick = () => connect().catch((e) => status((e.shortMessage || e.message || e).toString(), 'err'))
+      $('connect').onclick = () => connect().catch((e) => status(errText(e), 'err'))
       $('lookup').onclick = () => {
         const a = $('manual').value.trim().toLowerCase()
         if (/^0x[0-9a-f]{40}$/.test(a)) {
           $('locks').innerHTML = ''
           status('Pasted lock — connect your wallet, switch to its network, then check the balance. You can withdraw if you are its manager/owner.')
-          renderLock(null, a, '(pasted lock)', 'unknown')
+          renderLock(null, a, '(pasted lock)')
         } else status('That is not a valid address.', 'err')
       }
     </script>
