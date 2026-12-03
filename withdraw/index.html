@@ -58,8 +58,25 @@
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
-    <script type="module">
-      import { shardFor, resolveWithdraw } from './lib.mjs'
+    <script>
+      // Inlined from lib.mjs (the canonical, tested spec alongside this file) so the page needs no module
+      // loading and works from GitHub Pages, a local file, or IPFS with no supporting-file dependency.
+      const WITHDRAW_VARIANTS = [
+        { selector: 'd9caed12', signature: 'withdraw(address,address,uint256)', recipient: true, token: true },
+        { selector: 'f3fef3a3', signature: 'withdraw(address,uint256)', recipient: false, token: true },
+        { selector: '2e1a7d4d', signature: 'withdraw(uint256)', recipient: false, token: false },
+        { selector: '3ccfd60b', signature: 'withdraw()', recipient: false, token: false },
+      ]
+      function shardFor(address) {
+        const a = String(address).toLowerCase()
+        if (!/^0x[0-9a-f]{40}$/.test(a)) throw new Error(`not an address: ${address}`)
+        return `${a.slice(2, 4)}.json`
+      }
+      function resolveWithdraw(bytecode) {
+        const code = String(bytecode || '').toLowerCase()
+        for (const v of WITHDRAW_VARIANTS) if (code.includes(v.selector)) return v
+        return null
+      }
 
       const CHAINS = {
         1: { name: 'Ethereum', symbol: 'ETH' }, 10: { name: 'Optimism', symbol: 'ETH' },
