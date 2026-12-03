@@ -249,7 +249,7 @@
               note.innerHTML = `<span class="err">Withdraw of ${call.label} would revert: ${errText(e)}. Are you a manager of this lock?</span>`
               continue
             }
-            if (!confirm(`Withdraw ${call.label} to ${destNote}?\n\nUsing ${variant.signature}. You will sign in your wallet.`)) continue
+            if (!(await askConfirm(note, `Withdraw ${call.label} to ${destNote}, using ${variant.signature}?`))) continue
             note.textContent = 'Confirm in your wallet…'
             const tx = await signer.sendTransaction({ to: lock, data })
             note.innerHTML = `Sent <span class="mono">${tx.hash.slice(0, 14)}…</span> — waiting…`
@@ -262,6 +262,15 @@
 
       function escapeHtml(s) {
         return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+      }
+
+      // Inline confirmation instead of window.confirm(), which is blocked in sandboxed iframes and is poor UX.
+      function askConfirm(note, msg) {
+        return new Promise((resolve) => {
+          note.innerHTML = `<span>${msg}</span> <button class="small" data-c="yes">Confirm</button> <button class="secondary small" data-c="no">Cancel</button>`
+          note.querySelector('[data-c=yes]').onclick = () => resolve(true)
+          note.querySelector('[data-c=no]').onclick = () => resolve(false)
+        })
       }
 
       $('connect').onclick = () => connect().catch((e) => status(errText(e), 'err'))
