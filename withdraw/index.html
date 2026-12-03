@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- ABOUTME: Static, backend-free tool so a lock manager can find their Unlock locks and withdraw the funds. -->
-<!-- ABOUTME: All reads and writes go through the viewer's own wallet; no Unlock server is involved. -->
+<!-- ABOUTME: Balances are read from public RPCs; withdrawals go through the viewer's own wallet. No Unlock server. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -36,8 +36,10 @@
       button:disabled { opacity: 0.45; cursor: default; }
       input { font: 400 15px Inter, sans-serif; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); width: 100%; }
       input:focus { outline: none; border-color: var(--brand); }
+      label.toggle { display: inline-flex; gap: 7px; align-items: center; color: var(--muted); font-size: 13px; cursor: pointer; }
       .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
       .lock { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 12px 0; }
+      .lock.empty { display: none; }
       .lock h3 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
       .lock .meta { color: var(--muted); font-size: 13px; word-break: break-all; }
       .bal { font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -56,8 +58,8 @@
       <h1>Withdraw funds from your Unlock locks</h1>
       <p class="lede">
         Unlock Labs is winding down. This page runs entirely in your browser and your wallet — no server. Connect
-        the wallet that manages your locks, or paste a lock address, then withdraw. Nothing here can move funds
-        without your signature.
+        the wallet that manages your locks, or paste a lock address. Balances load automatically; withdrawals are
+        transactions you sign. Nothing here can move funds without your signature.
       </p>
 
       <div class="row">
@@ -68,6 +70,9 @@
         <input id="manual" class="mono" placeholder="…or paste a lock address (0x…)" />
         <button class="secondary" id="lookup">Look up</button>
       </div>
+      <div class="row" style="margin-top: 12px">
+        <label class="toggle"><input type="checkbox" id="onlyFunded" checked /> Only show locks with a balance</label>
+      </div>
 
       <div id="status"></div>
       <div id="locks"></div>
@@ -75,8 +80,8 @@
       <footer>
         Source and the full lock index:
         <a href="https://github.com/unlock-protocol/unlock/tree/master/withdraw">github.com/unlock-protocol/unlock</a>.
-        The withdraw function is chosen from each lock's on-chain version, and every withdrawal is simulated
-        before you are asked to sign.
+        Balances are read from public RPCs; the withdraw function is chosen from each lock's on-chain version and
+        every withdrawal is simulated before you are asked to sign.
       </footer>
     </main>
 
@@ -109,7 +114,21 @@
         43114: { name: 'Avalanche', symbol: 'AVAX' }, 59144: { name: 'Linea', symbol: 'ETH' },
         534352: { name: 'Scroll', symbol: 'ETH' },
       }
+      // Public read-only RPCs (no wallet, no key) for loading balances across chains.
+      const RPC = {
+        1: 'https://ethereum-rpc.publicnode.com', 10: 'https://optimism-rpc.publicnode.com',
+        56: 'https://bsc-rpc.publicnode.com', 100: 'https://gnosis-rpc.publicnode.com',
+        137: 'https://polygon-bor-rpc.publicnode.com', 8453: 'https://base-rpc.publicnode.com',
+        42161: 'https://arbitrum-one-rpc.publicnode.com', 42220: 'https://celo-rpc.publicnode.com',
+        43114: 'https://avalanche-c-chain-rpc.publicnode.com', 59144: 'https://linea-rpc.publicnode.com',
+        534352: 'https://scroll-rpc.publicnode.com', 324: 'https://mainnet.era.zksync.io', 1101: 'https://zkevm-rpc.com',
+      }
       const ZERO = '0x0000000000000000000000000000000000000000'
+      const MULTICALL3 = '0xca11bde05977b3631167028862be2a173976ca11'
+      const MC3 = [
+        'function aggregate3((address target,bool allowFailure,bytes callData)[] calls) view returns (tuple(bool success,bytes returnData)[] returnData)',
+        'function getEthBalance(address addr) view returns (uint256)',
+      ]
       const ABI = [
         'function publicLockVersion() view returns (uint16)',
         'function tokenAddress() view returns (address)',
@@ -120,16 +139,26 @@
       ]
       const eth = window.ethereum
       const { ethers } = window
+      const coder = ethers.AbiCoder.defaultAbiCoder()
       const $ = (id) => document.getElementById(id)
       const status = (msg, cls = '') => ($('status').innerHTML = `<span class="${cls}">${msg}</span>`)
       const errText = (e) => (e.shortMessage || e.message || String(e)).split('\n')[0]
+      const fmt = (n) => {
+        const s = (+n).toPrecision(6)
+        return s.includes('.') ? s.replace(/\.?0+$/, '') : s
+      }
 
-      // A fresh provider per call: ethers v6 BrowserProvider caches the network it was built on, so reads throw
-      // after the wallet switches chains. Rebuilding each time always targets the wallet's current chain.
+      // A fresh wallet provider per call: ethers v6 BrowserProvider caches the network it was built on, so reads
+      // throw after the wallet switches chains. Public (read-only) providers are cached per chain.
       const freshProvider = () => new ethers.BrowserProvider(eth)
       const currentChainId = async () => parseInt(await eth.request({ method: 'eth_chainId' }), 16)
+      const readProviders = {}
+      const readProvider = (chainId) =>
+        RPC[chainId] ? (readProviders[chainId] ??= new ethers.JsonRpcProvider(RPC[chainId], Number(chainId), { staticNetwork: true })) : null
 
+      const cards = {} // lock address -> card element, for filling balances after render.
       let account
+
       async function connect() {
         if (!eth) return status('No wallet found. Install a browser wallet, then reload.', 'err')
         const accs = await eth.request({ method: 'eth_requestAccounts' })
@@ -153,26 +182,127 @@
           $('locks').innerHTML = ''
           return status('No locks found for this address in the index. If you know a lock address, paste it above.', 'warn')
         }
-        status(`${entries.length} lock(s) found. Switch your wallet to a lock's network, then check its balance or withdraw.`)
         $('locks').innerHTML = ''
+        for (const k in cards) delete cards[k]
         for (const [chainId, lock, name] of entries) renderLock(chainId, lock, name)
+        status(`${entries.length} lock(s) found. Loading balances…`)
+        await autoLoadBalances(entries)
+        applyFilter()
+        const funded = Object.values(cards).filter((el) => !el.classList.contains('empty')).length
+        status(`${entries.length} lock(s), ${funded} with a balance.`)
       }
 
       function renderLock(chainId, lock, name) {
         const chain = CHAINS[chainId] || { name: chainId == null ? 'your wallet network' : `chain ${chainId}`, symbol: '' }
         const el = document.createElement('div')
         el.className = 'lock'
+        el.dataset.funded = ''
         el.innerHTML = `<h3>${name ? escapeHtml(name) : '(unnamed lock)'}</h3>
           <div class="meta"><span class="pill">${chain.name}</span> <span class="mono">${lock}</span></div>
           <div class="row" style="margin-top:10px">
-            <span class="bal meta">balance: —</span>
-            <button class="secondary small" data-act="refresh">Check balance</button>
+            <span class="bal meta">balance: …</span>
+            <button class="secondary small" data-act="refresh">Refresh</button>
             <button class="small" data-act="withdraw">Withdraw</button>
           </div>
           <div class="meta note"></div>`
-        el.querySelector('[data-act=refresh]').onclick = () => withBalance(el, chainId, lock)
+        el.querySelector('[data-act=refresh]').onclick = () => refreshBalance(el, chainId, lock)
         el.querySelector('[data-act=withdraw]').onclick = () => withdraw(el, chainId, lock)
+        cards[lock.toLowerCase()] = el
         $('locks').append(el)
+      }
+
+      function setBalance(el, assets) {
+        el.querySelector('.bal').textContent = assets.length ? `balance: ${assets.map((a) => a.label).join(' + ')}` : 'balance: empty'
+        el.classList.toggle('empty', $('onlyFunded').checked && assets.length === 0)
+        el.dataset.funded = assets.length ? '1' : ''
+      }
+
+      function applyFilter() {
+        const only = $('onlyFunded').checked
+        for (const el of Object.values(cards)) el.classList.toggle('empty', only && el.dataset.funded !== '1')
+      }
+
+      // Load every lock's balance via public RPCs, one multicall per chain — no wallet, no network switching.
+      async function autoLoadBalances(entries) {
+        const byChain = {}
+        for (const [chainId, lock] of entries) (byChain[chainId] ??= []).push(lock)
+        await Promise.all(Object.entries(byChain).map(([chainId, locks]) => loadChain(Number(chainId), locks).catch(() => {})))
+      }
+
+      async function loadChain(chainId, locks) {
+        const provider = readProvider(chainId)
+        if (!provider) return
+        const mc = new ethers.Contract(MULTICALL3, MC3, provider)
+        const iface = new ethers.Interface(ABI)
+        // Phase A: native balance + configured token for each lock.
+        const callsA = []
+        for (const l of locks) {
+          callsA.push({ target: MULTICALL3, allowFailure: true, callData: mc.interface.encodeFunctionData('getEthBalance', [l]) })
+          callsA.push({ target: l, allowFailure: true, callData: iface.encodeFunctionData('tokenAddress') })
+        }
+        const resA = await mc.aggregate3(callsA)
+        const info = locks.map((l, i) => {
+          const nat = resA[2 * i], tok = resA[2 * i + 1]
+          let native = 0n, token = ZERO
+          try { if (nat.success) native = coder.decode(['uint256'], nat.returnData)[0] } catch {}
+          try { if (tok.success) token = coder.decode(['address'], tok.returnData)[0].toLowerCase() } catch {}
+          return { l, native, token }
+        })
+        // Phase B: ERC-20 balance/decimals/symbol for locks with a configured token.
+        const toks = info.filter((x) => x.token && x.token !== ZERO)
+        const tokData = {}
+        if (toks.length) {
+          const callsB = []
+          for (const x of toks) {
+            callsB.push({ target: x.token, allowFailure: true, callData: iface.encodeFunctionData('balanceOf', [x.l]) })
+            callsB.push({ target: x.token, allowFailure: true, callData: iface.encodeFunctionData('decimals') })
+            callsB.push({ target: x.token, allowFailure: true, callData: iface.encodeFunctionData('symbol') })
+          }
+          const resB = await mc.aggregate3(callsB)
+          toks.forEach((x, i) => {
+            let bal = 0n, dec = 18, sym = 'tokens'
+            try { if (resB[3 * i].success) bal = coder.decode(['uint256'], resB[3 * i].returnData)[0] } catch {}
+            try { if (resB[3 * i + 1].success) dec = Number(coder.decode(['uint8'], resB[3 * i + 1].returnData)[0]) } catch {}
+            try { if (resB[3 * i + 2].success) sym = coder.decode(['string'], resB[3 * i + 2].returnData)[0] } catch {}
+            tokData[x.l] = { bal, dec, sym }
+          })
+        }
+        for (const x of info) {
+          const el = cards[x.l.toLowerCase()]
+          if (!el) continue
+          const assets = []
+          if (x.native > 0n) assets.push({ addr: ZERO, label: `${fmt(ethers.formatEther(x.native))} ${CHAINS[chainId]?.symbol || ''}` })
+          const td = tokData[x.l]
+          if (td && td.bal > 0n) assets.push({ addr: x.token, label: `${fmt(ethers.formatUnits(td.bal, td.dec))} ${td.sym}` })
+          setBalance(el, assets)
+        }
+      }
+
+      // Every asset a single lock holds — native and its configured token — read from a provider for its chain.
+      async function readAssets(provider, lock, chainId) {
+        const assets = []
+        const native = await provider.getBalance(lock)
+        const sym = (CHAINS[chainId] || CHAINS[await currentChainId()] || {}).symbol || 'native'
+        if (native > 0n) assets.push({ addr: ZERO, label: `${fmt(ethers.formatEther(native))} ${sym}` })
+        const tokenAddr = await new ethers.Contract(lock, ABI, provider).tokenAddress().catch(() => ZERO)
+        if (tokenAddr && tokenAddr !== ZERO) {
+          const erc = new ethers.Contract(tokenAddr, ABI, provider)
+          const [b, d, s] = await Promise.all([
+            erc.balanceOf(lock), erc.decimals().catch(() => 18), erc.symbol().catch(() => 'tokens'),
+          ])
+          if (b > 0n) assets.push({ addr: tokenAddr, label: `${fmt(ethers.formatUnits(b, d))} ${s}` })
+        }
+        return assets
+      }
+
+      async function refreshBalance(el, chainId, lock) {
+        const note = el.querySelector('.note')
+        note.textContent = 'Reading…'
+        try {
+          const provider = readProvider(chainId) || freshProvider()
+          setBalance(el, await readAssets(provider, lock, chainId))
+          note.textContent = ''
+        } catch (e) { note.innerHTML = `<span class="err">${errText(e)}</span>` }
       }
 
       async function ensureChain(chainId) {
@@ -186,34 +316,13 @@
         }
       }
 
-      // Every asset the lock actually holds — native and its configured token — not just the configured one.
-      // A lock priced in USDC can still hold native ETH, and that is what must be withdrawn.
-      async function readAssets(provider, lock) {
-        const assets = []
-        const native = await provider.getBalance(lock)
-        const sym = (CHAINS[await currentChainId()] || {}).symbol || 'native'
-        if (native > 0n) assets.push({ addr: ZERO, label: `${ethers.formatEther(native)} ${sym}` })
-        const tokenAddr = await new ethers.Contract(lock, ABI, provider).tokenAddress().catch(() => ZERO)
-        if (tokenAddr && tokenAddr !== ZERO) {
-          const erc = new ethers.Contract(tokenAddr, ABI, provider)
-          const [b, d, s] = await Promise.all([
-            erc.balanceOf(lock), erc.decimals().catch(() => 18), erc.symbol().catch(() => 'tokens'),
-          ])
-          if (b > 0n) assets.push({ addr: tokenAddr, label: `${ethers.formatUnits(b, d)} ${s}` })
-        }
-        return assets
-      }
-
-      async function withBalance(el, chainId, lock) {
-        const note = el.querySelector('.note')
-        if (!account) return (note.innerHTML = '<span class="warn">Connect a wallet first.</span>')
-        if (!(await ensureChain(chainId))) return (note.innerHTML = `<span class="warn">Switch your wallet to ${CHAINS[chainId]?.name || chainId} to read this lock.</span>`)
-        note.textContent = 'Reading…'
-        try {
-          const assets = await readAssets(freshProvider(), lock)
-          el.querySelector('.bal').textContent = assets.length ? `balance: ${assets.map((a) => a.label).join(' + ')}` : 'balance: empty'
-          note.textContent = ''
-        } catch (e) { note.innerHTML = `<span class="err">${errText(e)}</span>` }
+      // Inline confirmation instead of window.confirm(), which is blocked in sandboxed iframes and is poor UX.
+      function askConfirm(note, msg) {
+        return new Promise((resolve) => {
+          note.innerHTML = `<span>${msg}</span> <button class="small" data-c="yes">Confirm</button> <button class="secondary small" data-c="no">Cancel</button>`
+          note.querySelector('[data-c=yes]').onclick = () => resolve(true)
+          note.querySelector('[data-c=no]').onclick = () => resolve(false)
+        })
       }
 
       async function withdraw(el, chainId, lock) {
@@ -228,10 +337,8 @@
           if (!variant) return (note.innerHTML = '<span class="err">Could not read this lock\'s version.</span>')
           const dest = variant.recipient ? account : (await c.beneficiary().catch(() => account)).toLowerCase()
           const destNote = variant.recipient ? 'your wallet' : `the beneficiary (${dest})`
-          const assets = await readAssets(provider, lock)
+          const assets = await readAssets(provider, lock, chainId)
 
-          // One withdraw call per asset the lock holds. v4 has no token argument, so a single withdraw() covers
-          // its configured currency.
           let calls
           if (variant.recipient) calls = assets.map((a) => ({ label: a.label, args: [a.addr, dest, 0n] }))
           else if (variant.token) calls = assets.map((a) => ({ label: a.label, args: [a.addr, 0n] }))
@@ -256,7 +363,7 @@
             await tx.wait()
             note.innerHTML = `<strong>Withdrawn</strong> ${call.label} to ${destNote}.`
           }
-          withBalance(el, chainId, lock)
+          refreshBalance(el, chainId, lock)
         } catch (e) { note.innerHTML = `<span class="err">${errText(e)}</span>` }
       }
 
@@ -264,23 +371,16 @@
         return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
       }
 
-      // Inline confirmation instead of window.confirm(), which is blocked in sandboxed iframes and is poor UX.
-      function askConfirm(note, msg) {
-        return new Promise((resolve) => {
-          note.innerHTML = `<span>${msg}</span> <button class="small" data-c="yes">Confirm</button> <button class="secondary small" data-c="no">Cancel</button>`
-          note.querySelector('[data-c=yes]').onclick = () => resolve(true)
-          note.querySelector('[data-c=no]').onclick = () => resolve(false)
-        })
-      }
-
       $('connect').onclick = () => connect().catch((e) => status(errText(e), 'err'))
+      $('onlyFunded').onchange = applyFilter
       $('lookup').onclick = () => {
         const a = $('manual').value.trim().toLowerCase()
-        if (/^0x[0-9a-f]{40}$/.test(a)) {
-          $('locks').innerHTML = ''
-          status('Pasted lock — connect your wallet, switch to its network, then check the balance. You can withdraw if you are its manager/owner.')
-          renderLock(null, a, '(pasted lock)')
-        } else status('That is not a valid address.', 'err')
+        if (!/^0x[0-9a-f]{40}$/.test(a)) return status('That is not a valid address.', 'err')
+        $('locks').innerHTML = ''
+        for (const k in cards) delete cards[k]
+        status('Pasted lock — balance loads below; connect your wallet to withdraw if you are its manager/owner.')
+        renderLock(null, a, '(pasted lock)')
+        refreshBalance(cards[a], null, a)
       }
     </script>
   </body>
