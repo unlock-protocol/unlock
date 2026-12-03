@@ -6,27 +6,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Unlock — withdraw your locks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      :root { color-scheme: light dark; --fg: #1a1a1a; --bg: #ffffff; --muted: #666; --line: #e3e3e3; --accent: #603deb; }
-      @media (prefers-color-scheme: dark) { :root { --fg: #ededed; --bg: #16161a; --muted: #9a9a9a; --line: #2b2b31; } }
+      /* Unlock brand tokens (from @unlock-protocol/ui tailwind preset). */
+      :root {
+        --brand: #603deb; --brand-600: #5637d4; --brand-50: #e1daff;
+        --dark: #020207; --gray: #535353; --beige: #fffdf8; --cream: #fff7e8; --yellow: #f2c65e;
+        --fg: var(--dark); --bg: var(--beige); --card: #ffffff; --muted: var(--gray); --line: #ececec;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --fg: #f3f1ea; --bg: #060608; --card: #121216; --muted: #9b9b9b; --line: #24242b; }
+      }
       * { box-sizing: border-box; }
-      body { font: 15px/1.5 -apple-system, system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; padding: 24px 16px; }
-      main { max-width: 820px; margin: 0 auto; }
-      h1 { font-size: 22px; margin: 0 0 4px; }
-      p.lede { color: var(--muted); margin: 0 0 20px; }
-      button { font: inherit; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
-      button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-      button:disabled { opacity: 0.5; cursor: default; }
-      input { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); width: 100%; }
+      body { font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.55; color: var(--fg); background: var(--bg); margin: 0; padding: 40px 16px; }
+      main { max-width: 760px; margin: 0 auto; }
+      h1 { font-weight: 700; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; }
+      p.lede { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+      .mono { font-family: 'Roboto Mono', ui-monospace, monospace; }
+      button { font: 600 15px/1 Inter, sans-serif; background: var(--brand); color: #fff; border: 0; border-radius: 9999px; padding: 11px 22px; cursor: pointer; transition: background 0.15s; }
+      button:hover { background: var(--brand-600); }
+      button.secondary { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+      button.secondary:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); }
+      button.small { padding: 7px 14px; font-size: 13px; }
+      button:disabled { opacity: 0.45; cursor: default; }
+      input { font: 400 15px Inter, sans-serif; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); width: 100%; }
+      input:focus { outline: none; border-color: var(--brand); }
       .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-      .lock { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
-      .lock h3 { margin: 0 0 2px; font-size: 15px; }
+      .lock { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 12px 0; }
+      .lock h3 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
       .lock .meta { color: var(--muted); font-size: 13px; word-break: break-all; }
-      .bal { font-variant-numeric: tabular-nums; }
-      .warn { color: #b4690e; }
+      .bal { font-weight: 600; font-variant-numeric: tabular-nums; }
+      .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 9999px; background: var(--cream); color: #8a6d1e; }
+      .warn { color: #a66a00; }
       .err { color: #c0392b; }
-      code { background: color-mix(in srgb, var(--fg) 8%, transparent); padding: 1px 5px; border-radius: 5px; }
-      #status { margin: 12px 0; color: var(--muted); }
+      a { color: var(--brand); }
+      .note { margin-top: 8px; font-size: 13px; }
+      #who { font-size: 13px; }
+      #status { margin: 14px 0; color: var(--muted); }
+      footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
     </style>
   </head>
   <body>
@@ -40,21 +62,21 @@
 
       <div class="row">
         <button id="connect">Connect wallet</button>
-        <span id="who" class="meta"></span>
+        <span id="who" class="mono meta"></span>
       </div>
-      <div class="row" style="margin-top: 12px">
-        <input id="manual" placeholder="…or paste a lock address (0x…)" />
+      <div class="row" style="margin-top: 14px">
+        <input id="manual" class="mono" placeholder="…or paste a lock address (0x…)" />
         <button class="secondary" id="lookup">Look up</button>
       </div>
 
       <div id="status"></div>
       <div id="locks"></div>
 
-      <p class="meta" style="margin-top: 28px">
+      <footer>
         Source and the full lock index:
         <a href="https://github.com/unlock-protocol/unlock/tree/master/withdraw">github.com/unlock-protocol/unlock</a>.
         Withdrawal authority and the exact withdraw function are read from each lock on-chain.
-      </p>
+      </footer>
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
@@ -95,17 +117,21 @@
         'function symbol() view returns (string)',
         'function decimals() view returns (uint8)',
       ]
+      const eth = window.ethereum
       const { ethers } = window
       const $ = (id) => document.getElementById(id)
       const status = (msg, cls = '') => ($('status').innerHTML = `<span class="${cls}">${msg}</span>`)
 
-      let provider, signer, account
+      // A fresh provider per call: ethers v6 BrowserProvider caches the network it was built on, so reads throw
+      // after the wallet switches chains. Rebuilding each time always targets the wallet's current chain.
+      const freshProvider = () => new ethers.BrowserProvider(eth)
+      const currentChainId = async () => parseInt(await eth.request({ method: 'eth_chainId' }), 16)
+
+      let account
       async function connect() {
-        if (!window.ethereum) return status('No wallet found. Install a browser wallet, then reload.', 'err')
-        provider = new ethers.BrowserProvider(window.ethereum)
-        await provider.send('eth_requestAccounts', [])
-        signer = await provider.getSigner()
-        account = (await signer.getAddress()).toLowerCase()
+        if (!eth) return status('No wallet found. Install a browser wallet, then reload.', 'err')
+        const accs = await eth.request({ method: 'eth_requestAccounts' })
+        account = accs[0].toLowerCase()
         $('who').textContent = account
         await showLocksFor(account)
       }
@@ -125,7 +151,7 @@
           $('locks').innerHTML = ''
           return status('No locks found for this address in the index. If you know a lock address, paste it above.', 'warn')
         }
-        status(`${entries.length} lock(s) found. Balances load for the lock's own network — switch your wallet's network to withdraw.`)
+        status(`${entries.length} lock(s) found. Switch your wallet to a lock's network, then check its balance or withdraw.`)
         $('locks').innerHTML = ''
         for (const [chainId, lock, name, currency] of entries) renderLock(chainId, lock, name, currency)
       }
@@ -135,11 +161,11 @@
         const el = document.createElement('div')
         el.className = 'lock'
         el.innerHTML = `<h3>${name ? escapeHtml(name) : '(unnamed lock)'}</h3>
-          <div class="meta">${chain.name} · <code>${lock}</code> · currency: ${escapeHtml(currency)}</div>
-          <div class="row" style="margin-top:8px">
+          <div class="meta"><span class="pill">${chain.name}</span> <span class="mono">${lock}</span> · currency: ${escapeHtml(currency)}</div>
+          <div class="row" style="margin-top:10px">
             <span class="bal meta">balance: —</span>
-            <button data-act="refresh">Check balance</button>
-            <button data-act="withdraw" class="secondary">Withdraw</button>
+            <button class="secondary small" data-act="refresh">Check balance</button>
+            <button class="small" data-act="withdraw">Withdraw</button>
           </div>
           <div class="meta note"></div>`
         el.querySelector('[data-act=refresh]').onclick = () => withBalance(el, chainId, lock)
@@ -149,55 +175,54 @@
 
       async function ensureChain(chainId) {
         if (chainId == null) return true // pasted lock of unknown network: act on the wallet's current chain
-        const net = await provider.getNetwork()
-        if (Number(net.chainId) === Number(chainId)) return true
+        if ((await currentChainId()) === Number(chainId)) return true
         try {
-          await provider.send('wallet_switchEthereumChain', [{ chainId: '0x' + Number(chainId).toString(16) }])
-          signer = await provider.getSigner()
-          return true
+          await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x' + Number(chainId).toString(16) }] })
+          return (await currentChainId()) === Number(chainId)
         } catch {
           return false
         }
       }
 
       async function readBalance(lock) {
+        const provider = freshProvider()
         const c = new ethers.Contract(lock, ABI, provider)
         const token = await c.tokenAddress().catch(() => ZERO)
         if (!token || token === ZERO) {
           const bal = await provider.getBalance(lock)
-          const net = await provider.getNetwork()
-          return { token: ZERO, raw: bal, label: `${ethers.formatEther(bal)} ${(CHAINS[Number(net.chainId)] || {}).symbol || ''}` }
+          const sym = (CHAINS[await currentChainId()] || {}).symbol || ''
+          return { token: ZERO, label: `${ethers.formatEther(bal)} ${sym}` }
         }
         const erc = new ethers.Contract(token, ABI, provider)
         const [bal, dec, sym] = await Promise.all([
           erc.balanceOf(lock), erc.decimals().catch(() => 18), erc.symbol().catch(() => 'tokens'),
         ])
-        return { token, raw: bal, label: `${ethers.formatUnits(bal, dec)} ${sym}` }
+        return { token, label: `${ethers.formatUnits(bal, dec)} ${sym}` }
       }
 
       async function withBalance(el, chainId, lock) {
         const note = el.querySelector('.note')
-        if (!provider) return (note.textContent = 'Connect a wallet first.')
+        if (!account) return (note.innerHTML = '<span class="warn">Connect a wallet first.</span>')
         if (!(await ensureChain(chainId))) return (note.innerHTML = `<span class="warn">Switch your wallet to ${CHAINS[chainId]?.name || chainId} to read this lock.</span>`)
         note.textContent = 'Reading…'
         try {
           const { label } = await readBalance(lock)
           el.querySelector('.bal').textContent = `balance: ${label}`
           note.textContent = ''
-        } catch (e) { note.innerHTML = `<span class="err">${e.message}</span>` }
+        } catch (e) { note.innerHTML = `<span class="err">${(e.shortMessage || e.message || e).toString()}</span>` }
       }
 
       async function withdraw(el, chainId, lock) {
         const note = el.querySelector('.note')
-        if (!provider) return (note.textContent = 'Connect a wallet first.')
+        if (!account) return (note.innerHTML = '<span class="warn">Connect a wallet first.</span>')
         if (!(await ensureChain(chainId))) return (note.innerHTML = `<span class="warn">Switch your wallet to ${CHAINS[chainId]?.name || chainId} first.</span>`)
         try {
-          const code = await provider.getCode(lock)
-          const variant = resolveWithdraw(code)
+          const provider = freshProvider()
+          const variant = resolveWithdraw(await provider.getCode(lock))
           if (!variant) return (note.innerHTML = '<span class="err">This lock exposes no recognised withdraw function.</span>')
           const c = new ethers.Contract(lock, ABI, provider)
           const token = variant.token ? await c.tokenAddress().catch(() => ZERO) : ZERO
-          // Where will the money go? Recipient-aware locks send to the caller; older locks send to the beneficiary.
+          // Recipient-aware locks send to the caller; older locks send to the lock's beneficiary.
           let dest = account
           if (!variant.recipient) dest = (await c.beneficiary().catch(() => account)).toLowerCase()
           const destNote = variant.recipient ? 'your connected wallet' : `the lock's beneficiary (${dest})`
@@ -206,10 +231,11 @@
           const args = variant.recipient ? [token, dest, 0n] : variant.token ? [token, 0n] : variant.signature === 'withdraw(uint256)' ? [0n] : []
           const data = iface.encodeFunctionData('withdraw', args)
           note.textContent = 'Confirm in your wallet…'
+          const signer = await freshProvider().getSigner()
           const tx = await signer.sendTransaction({ to: lock, data })
-          note.innerHTML = `Sent <code>${tx.hash}</code> — waiting…`
+          note.innerHTML = `Sent <span class="mono">${tx.hash}</span> — waiting…`
           await tx.wait()
-          note.innerHTML = `<strong>Withdrawn</strong> to ${destNote}. Tx <code>${tx.hash}</code>`
+          note.innerHTML = `<strong>Withdrawn</strong> to ${destNote}.`
           withBalance(el, chainId, lock)
         } catch (e) { note.innerHTML = `<span class="err">${(e.shortMessage || e.message || e).toString()}</span>` }
       }
@@ -218,16 +244,14 @@
         return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
       }
 
-      $('connect').onclick = () => connect().catch((e) => status(e.message, 'err'))
+      $('connect').onclick = () => connect().catch((e) => status((e.shortMessage || e.message || e).toString(), 'err'))
       $('lookup').onclick = () => {
         const a = $('manual').value.trim().toLowerCase()
-        if (/^0x[0-9a-f]{40}$/.test(a)) renderSingle(a)
-        else status('That is not a valid address.', 'err')
-      }
-      function renderSingle(lock) {
-        $('locks').innerHTML = ''
-        status('Pasted lock — connect your wallet and check the balance. You can withdraw if you are its manager/owner.')
-        renderLock(null, lock, '(pasted lock)', 'unknown')
+        if (/^0x[0-9a-f]{40}$/.test(a)) {
+          $('locks').innerHTML = ''
+          status('Pasted lock — connect your wallet, switch to its network, then check the balance. You can withdraw if you are its manager/owner.')
+          renderLock(null, a, '(pasted lock)', 'unknown')
+        } else status('That is not a valid address.', 'err')
       }
     </script>
   </body>
