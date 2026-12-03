@@ -34,8 +34,9 @@
       button.secondary:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); }
       button.small { padding: 7px 14px; font-size: 13px; }
       button:disabled { opacity: 0.45; cursor: default; }
-      input { font: 400 15px Inter, sans-serif; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); width: 100%; }
-      input:focus { outline: none; border-color: var(--brand); }
+      input:not([type='checkbox']) { font: 400 15px Inter, sans-serif; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); width: 100%; }
+      input:not([type='checkbox']):focus { outline: none; border-color: var(--brand); }
+      input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--brand); margin: 0; }
       label.toggle { display: inline-flex; gap: 7px; align-items: center; color: var(--muted); font-size: 13px; cursor: pointer; }
       .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
       .lock { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 12px 0; }
