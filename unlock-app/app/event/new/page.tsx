@@ -1,7 +1,6 @@
-import { AuthRequired } from 'app/Components/ProtectedContent'
 import { Metadata } from 'next'
 import React from 'react'
-import NewEventContent from '~/components/content/event/NewEvent'
+import { DeploymentDisabledNotice } from '~/components/interface/DeploymentDisabledNotice'
 
 export const metadata: Metadata = {
   title: 'Create a New Event',
@@ -10,11 +9,7 @@ export const metadata: Metadata = {
 }
 
 const NewEventPage: React.FC = () => {
-  return (
-    <AuthRequired>
-      <NewEventContent />
-    </AuthRequired>
-  )
+  return <DeploymentDisabledNotice />
 }
 
 export default NewEventPage

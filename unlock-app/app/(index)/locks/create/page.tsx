@@ -1,7 +1,7 @@
-import { CreateLockSteps } from '~/components/interface/locks/Create/CreateLock'
+import { DeploymentDisabledNotice } from '~/components/interface/DeploymentDisabledNotice'
 
 const CreateLockPage: React.FC = () => {
-  return <CreateLockSteps />
+  return <DeploymentDisabledNotice />
 }
 
 export default CreateLockPage
