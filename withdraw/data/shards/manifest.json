@@ -1,0 +1,8 @@
+{
+ "generatedAt": "2026-12-03T02:30:14.157Z",
+ "schema": "shard file <xx>.json = { \"<lower-case controller address>\": [[chainId, lock, name, currencySymbol], ...] }; xx = address chars 2-3 (first byte). Discovery only; the tool verifies control on-chain before offering withdraw.",
+ "totalLocksIndexed": 38393,
+ "controllers": 18430,
+ "shardCount": 256,
+ "maxShardBytes": 79065
+}
