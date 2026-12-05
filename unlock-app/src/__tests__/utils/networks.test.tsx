@@ -1,5 +1,5 @@
 // ABOUTME: Tests for the helpers that list the networks offered when deploying a lock.
-// ABOUTME: Covers the networks where the app refuses to deploy new locks.
+// ABOUTME: Unlock Labs is winding down, so deploying new locks is disabled on every network.
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook } from '@testing-library/react-hooks'
 import {
@@ -16,45 +16,29 @@ vi.mock('~/hooks/useProvider', () => ({
 }))
 
 describe('isLockDeploymentDisabled', () => {
-  it('is true on Base', () => {
-    expect.assertions(1)
+  it('is true on every network during wind-down', () => {
+    expect.assertions(4)
     expect(isLockDeploymentDisabled(8453)).toBe(true)
-  })
-
-  it('is false on other networks and when the network is unknown', () => {
-    expect.assertions(3)
-    expect(isLockDeploymentDisabled(137)).toBe(false)
-    expect(isLockDeploymentDisabled(1)).toBe(false)
-    expect(isLockDeploymentDisabled(undefined)).toBe(false)
+    expect(isLockDeploymentDisabled(137)).toBe(true)
+    expect(isLockDeploymentDisabled(1)).toBe(true)
+    expect(isLockDeploymentDisabled(undefined)).toBe(true)
   })
 })
 
 describe('assertLockDeploymentEnabled', () => {
-  it('throws on Base with a message that names the network', () => {
-    expect.assertions(1)
-    expect(() => assertLockDeploymentEnabled(8453)).toThrow(/Base/)
-  })
-
-  it('does not throw on other networks', () => {
-    expect.assertions(1)
-    expect(() => assertLockDeploymentEnabled(137)).not.toThrow()
+  it('throws on every network with a wind-down message', () => {
+    expect.assertions(2)
+    expect(() => assertLockDeploymentEnabled(1)).toThrow(/winding down/i)
+    expect(() => assertLockDeploymentEnabled(137)).toThrow(/winding down/i)
   })
 })
 
 describe('useAvailableNetworks', () => {
-  it('does not offer Base among the featured networks', () => {
+  it('offers no networks for a new deployment', () => {
     expect.assertions(2)
     const { result } = renderHook(() => useAvailableNetworks())
-    const ids = result.current.map(({ value }) => value)
-    expect(ids).not.toContain(8453)
-    expect(ids).toContain(137)
-  })
-
-  it('does not offer Base among all the networks', () => {
-    expect.assertions(2)
-    const { result } = renderHook(() => useAvailableNetworks(true))
-    const ids = result.current.map(({ value }) => value)
-    expect(ids).not.toContain(8453)
-    expect(ids).toContain(1)
+    expect(result.current).toHaveLength(0)
+    const all = renderHook(() => useAvailableNetworks(true))
+    expect(all.result.current).toHaveLength(0)
   })
 })

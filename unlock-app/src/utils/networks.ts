@@ -3,14 +3,28 @@ import { NetworkConfig } from '@unlock-protocol/types'
 import { useEffect, useState } from 'react'
 import { useProvider } from '~/hooks/useProvider'
 
-// Networks on which the app does not deploy locks.
+// Unlock Labs is winding down, so the app no longer deploys new locks on any
+// network. The protocol stays on-chain and existing locks are unaffected; this
+// only turns off creating new locks from the UI.
+export const LOCK_DEPLOYMENT_DISABLED = true
+
+// Networks on which the app does not deploy locks (kept for when deployment is
+// re-enabled). While LOCK_DEPLOYMENT_DISABLED is set, every network is disabled.
 const NETWORKS_WITHOUT_LOCK_DEPLOYMENT = [8453]
 
 export const isLockDeploymentDisabled = (network?: number): boolean => {
+  if (LOCK_DEPLOYMENT_DISABLED) {
+    return true
+  }
   return !!network && NETWORKS_WITHOUT_LOCK_DEPLOYMENT.includes(Number(network))
 }
 
 export const assertLockDeploymentEnabled = (network?: number) => {
+  if (LOCK_DEPLOYMENT_DISABLED) {
+    throw new Error(
+      'Unlock Labs is winding down and deploying new locks is disabled. Your existing locks are unaffected.'
+    )
+  }
   if (isLockDeploymentDisabled(network)) {
     throw new Error(
       `Deploying new locks on ${networks[network!]?.name || network} is disabled for now. Please pick another network.`

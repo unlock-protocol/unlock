@@ -1,10 +1,10 @@
 ---
-title: 'Unlock x Incented | Season 1/3'
-subtitle: ''
-authorName: 'GozmanGonzalez'
-publishDate: 'Tue Jun 16 2026 14:30:00 GMT+0000 (Coordinated Universal Time)'
-description: 'Some ideas don’t come in loud. They don’t try to impress you right away. They just sit there quietly until you start to see them differently. That’s what this new campaign of ours feels like. Unlock x Incented feels simple on the surface, has quite the right stack of complexity, and the more you think about it, the more it makes sense for us to run a campaign like that. At first glance, it looks like just another content challenge. Make a short video. Submit it. Earn something. But it’s not r...'
-image: '/images/blog/unlock-x-incented---season-1-3/7d2d6594baf260f05bf62ce6cdfdb5d94b97474df525cff06ab28c5069fedca7.jpg'
+title: "Unlock x Incented | Season 1/3"
+subtitle: ""
+authorName: "GozmanGonzalez"
+publishDate: "Tue Jun 16 2026 14:30:00 GMT+0000 (Coordinated Universal Time)"
+description: "Some ideas don’t come in loud. They don’t try to impress you right away. They just sit there quietly until you start to see them differently. That’s what this new campaign of ours feels like. Unlock x Incented feels simple on the surface, has quite the right stack of complexity, and the more you think about it, the more it makes sense for us to run a campaign like that. At first glance, it looks like just another content challenge. Make a short video. Submit it. Earn something. But it’s not r..."
+image: "/images/blog/unlock-x-incented---season-1-3/7d2d6594baf260f05bf62ce6cdfdb5d94b97474df525cff06ab28c5069fedca7.jpg"
 ---
 
 ![Unlock x Incented | Season 1/3](https://img.paragraph.com/cdn-cgi/image/format=auto/https://storage.googleapis.com/papyrus_images/7d2d6594baf260f05bf62ce6cdfdb5d94b97474df525cff06ab28c5069fedca7.jpg)
