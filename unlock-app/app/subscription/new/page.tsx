@@ -1,7 +1,6 @@
 import React from 'react'
 import { Metadata } from 'next'
-import NewSubscriptionContent from '~/components/content/subscription/NewSubscription'
-import { AuthRequired } from 'app/Components/ProtectedContent'
+import { DeploymentDisabledNotice } from '~/components/interface/DeploymentDisabledNotice'
 
 export const metadata: Metadata = {
   title: 'New Subscription | Unlock Protocol',
@@ -9,11 +8,7 @@ export const metadata: Metadata = {
 }
 
 const NewSubscriptionPage: React.FC = () => {
-  return (
-    <AuthRequired>
-      <NewSubscriptionContent />
-    </AuthRequired>
-  )
+  return <DeploymentDisabledNotice />
 }
 
 export default NewSubscriptionPage

@@ -1,8 +1,8 @@
 import React from 'react'
-import Deploy from '~/components/interface/locks/P00ls/Deploy'
+import { DeploymentDisabledNotice } from '~/components/interface/DeploymentDisabledNotice'
 
 const CreateP00lsMembership: React.FC = () => {
-  return <Deploy />
+  return <DeploymentDisabledNotice />
 }
 
 export default CreateP00lsMembership

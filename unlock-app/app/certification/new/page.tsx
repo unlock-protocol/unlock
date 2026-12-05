@@ -1,7 +1,6 @@
-import { AuthRequired } from 'app/Components/ProtectedContent'
 import { Metadata } from 'next'
 import React from 'react'
-import NewCertificationContent from '~/components/content/certification/NewCertification'
+import { DeploymentDisabledNotice } from '~/components/interface/DeploymentDisabledNotice'
 
 export const metadata: Metadata = {
   title: 'Create a New Certification',
@@ -10,11 +9,7 @@ export const metadata: Metadata = {
 }
 
 const NewCertificationPage: React.FC = () => {
-  return (
-    <AuthRequired>
-      <NewCertificationContent />
-    </AuthRequired>
-  )
+  return <DeploymentDisabledNotice />
 }
 
 export default NewCertificationPage

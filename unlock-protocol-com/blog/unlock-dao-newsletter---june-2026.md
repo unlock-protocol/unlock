@@ -1,10 +1,10 @@
 ---
-title: 'Unlock DAO Newsletter | June 2026'
-subtitle: ''
-authorName: 'Trigs'
-publishDate: 'Tue Jun 09 2026 14:30:00 GMT+0000 (Coordinated Universal Time)'
+title: "Unlock DAO Newsletter | June 2026"
+subtitle: ""
+authorName: "Trigs"
+publishDate: "Tue Jun 09 2026 14:30:00 GMT+0000 (Coordinated Universal Time)"
 description: "Greetings, Locksmiths!Another month of bustling activity and the Unlock Train continues along the tracks we have laid out for it 🛤🛤🚂🛤🛤 We've got Steward Role renewals, Contributor Spotlights, Finance & Marketing updates, and all kinds of opportunities to contribute. It's always a great time to be engaged, so make sure you check out all the updates in this month's newsletter to get inspired for what you want to contribute next...Governance SummaryCurrent Active Proposals:May Collaborator ..."
-image: '/images/blog/unlock-dao-newsletter---june-2026/b94e6ecf1a111b7a9d9b118f7759ca438ebd64158648fccba20a2eb80aeec28e.jpg'
+image: "/images/blog/unlock-dao-newsletter---june-2026/b94e6ecf1a111b7a9d9b118f7759ca438ebd64158648fccba20a2eb80aeec28e.jpg"
 ---
 
 ![Unlock DAO Newsletter | June 2026](https://img.paragraph.com/cdn-cgi/image/format=auto/https://storage.googleapis.com/papyrus_images/b94e6ecf1a111b7a9d9b118f7759ca438ebd64158648fccba20a2eb80aeec28e.jpg)

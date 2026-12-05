@@ -1,10 +1,10 @@
 ---
-title: 'Event Tickets Onchain with Unlock'
-subtitle: ''
-authorName: 'GozmanGonzalez'
-publishDate: 'Thu May 28 2026 14:30:00 GMT+0000 (Coordinated Universal Time)'
-description: 'There is a quiet truth most people already understand, even if they don’t always say it out loud. When something is simple and fair, people trust it. When it feels confusing or controlled by too many middle layers, people hesitate. Ticketing has lived in that second world for a long time. If you have ever tried to buy a ticket and wondered if it was real, or paid more than expected at checkout, then you already understand the problem. It is not just about tickets. It is about trust. Onchain t...'
-image: '/images/blog/event-tickets-onchain-with-unlock/455fd54f530b114c1ade484ea024393d227e1201c7bfabb71866c6e95dd298db.jpg'
+title: "Event Tickets Onchain with Unlock"
+subtitle: ""
+authorName: "GozmanGonzalez"
+publishDate: "Thu May 28 2026 14:30:00 GMT+0000 (Coordinated Universal Time)"
+description: "There is a quiet truth most people already understand, even if they don’t always say it out loud. When something is simple and fair, people trust it. When it feels confusing or controlled by too many middle layers, people hesitate. Ticketing has lived in that second world for a long time. If you have ever tried to buy a ticket and wondered if it was real, or paid more than expected at checkout, then you already understand the problem. It is not just about tickets. It is about trust. Onchain t..."
+image: "/images/blog/event-tickets-onchain-with-unlock/455fd54f530b114c1ade484ea024393d227e1201c7bfabb71866c6e95dd298db.jpg"
 ---
 
 ![Event Tickets Onchain with Unlock](https://img.paragraph.com/cdn-cgi/image/format=auto/https://storage.googleapis.com/papyrus_images/455fd54f530b114c1ade484ea024393d227e1201c7bfabb71866c6e95dd298db.jpg)

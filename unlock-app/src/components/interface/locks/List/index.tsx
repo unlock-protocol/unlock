@@ -1,7 +1,7 @@
 'use client'
 import { Lock } from '~/unlockTypes'
 import { config } from '~/config/app'
-import { Button, Placeholder } from '@unlock-protocol/ui'
+import { Placeholder } from '@unlock-protocol/ui'
 import useLocksByManagerOnNetworks from '~/hooks/useLocksByManager'
 import { ImageBar } from '../Manage/elements/ImageBar'
 import { useCallback, useState } from 'react'
@@ -9,7 +9,6 @@ import { useAppStorage } from '~/hooks/useAppStorage'
 import { LocksByNetwork } from './elements/LocksByNetwork'
 import { useAuthenticate } from '~/hooks/useAuthenticate'
 import { useSearchParams } from 'next/navigation'
-import { Launcher } from '~/components/interface/Launcher'
 import { WalletNotConnected } from '~/components/interface/layouts/index/WalletNotConnected'
 import { useLockListData } from '~/hooks/useLockData'
 import { FavoriteLocksSection } from './elements/FavoriteLocks'
@@ -18,24 +17,13 @@ export interface FavoriteLocks {
   [key: string]: boolean
 }
 
-const Description = ({
-  onCreateLock,
-  showCreateButton,
-}: {
-  onCreateLock: () => void
-  showCreateButton: boolean
-}) => {
+const Description = () => {
   return (
     <div className="flex flex-col gap-4 md:gap-0 md:justify-between md:flex-row">
       <span className="w-full max-w-lg text-base text-gray-700">
         A Lock is a membership smart contract you create, deploy, and own on
         Unlock Protocol
       </span>
-      {showCreateButton && (
-        <Button onClick={onCreateLock} className="md:auto" size="large">
-          Create Lock
-        </Button>
-      )}
     </div>
   )
 }
@@ -62,7 +50,6 @@ export const LockList = () => {
   const searchParams = useSearchParams()
   const manager = searchParams.get('account')
   const owner = manager ?? account
-  const [showLauncher, setShowLauncher] = useState(false)
 
   const { networks, defaultNetwork } = config
   const { getStorage, setStorage } = useAppStorage()
@@ -103,10 +90,6 @@ export const LockList = () => {
     },
     [setStorage]
   )
-
-  if (showLauncher) {
-    return <Launcher />
-  }
 
   const renderContent = () => {
     if (!networks) {
@@ -178,10 +161,7 @@ export const LockList = () => {
     <div className="flex flex-col gap-4">
       <h1 className="text-3xl font-bold">Locks</h1>
       <div className="w-full text-base text-gray-700">
-        <Description
-          onCreateLock={() => setShowLauncher(true)}
-          showCreateButton={!!account}
-        />
+        <Description />
       </div>
       {renderContent()}
     </div>

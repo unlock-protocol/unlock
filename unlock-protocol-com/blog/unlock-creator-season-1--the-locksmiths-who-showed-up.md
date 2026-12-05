@@ -1,10 +1,10 @@
 ---
-title: 'Unlock Creator Season 1: The Locksmiths Who Showed Up'
-subtitle: ''
-authorName: 'GozmanGonzalez'
-publishDate: 'Sat Oct 24 2026 13:07:57 GMT+0000 (Coordinated Universal Time)'
-description: 'Some campaigns are about the numbers. Others are about the people who actually show up. Unlock Creator Season 1/3 was a little bit of both. For the first Unlock Protocol DAO campaign with Incented, we asked the community to do something simple: take a few seconds and explain what Unlock is, who it is for, and what people can actually build with it. Memberships, event tickets, subscriptions. More ways for creators and communities to connect with their audience through smart contracts. And gues...'
-image: '/images/blog/unlock-creator-season-1--the-locksmiths-who-showed-up/f06802338799469f219e5650dde2dec9ab710e20b187548c196cf0f8a7c19bd7.jpg'
+title: "Unlock Creator Season 1: The Locksmiths Who Showed Up"
+subtitle: ""
+authorName: "GozmanGonzalez"
+publishDate: "Sat Oct 24 2026 13:07:57 GMT+0000 (Coordinated Universal Time)"
+description: "Some campaigns are about the numbers. Others are about the people who actually show up. Unlock Creator Season 1/3 was a little bit of both. For the first Unlock Protocol DAO campaign with Incented, we asked the community to do something simple: take a few seconds and explain what Unlock is, who it is for, and what people can actually build with it. Memberships, event tickets, subscriptions. More ways for creators and communities to connect with their audience through smart contracts. And gues..."
+image: "/images/blog/unlock-creator-season-1--the-locksmiths-who-showed-up/f06802338799469f219e5650dde2dec9ab710e20b187548c196cf0f8a7c19bd7.jpg"
 ---
 
 ![Unlock Creator Season 1: The Locksmiths Who Showed Up](https://img.paragraph.com/cdn-cgi/image/format=auto/https://storage.googleapis.com/papyrus_images/f06802338799469f219e5650dde2dec9ab710e20b187548c196cf0f8a7c19bd7.jpg)
