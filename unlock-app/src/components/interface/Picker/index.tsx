@@ -164,14 +164,7 @@ export function Picker({
           description="Select the lock you want to use."
         />
       ) : (
-        <div>
-          You have not deployed locks on this network yet.{' '}
-          <Link href="/locks/create">
-            <span className="font-medium underline cursor-pointer">
-              Deploy one now
-            </span>
-          </Link>
-        </div>
+        <div>You have not deployed locks on this network yet.</div>
       )}
       {state.lockAddress && lockExists && collect.key && (
         <Input
