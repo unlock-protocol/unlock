@@ -6,6 +6,7 @@ import { ConnectModal } from '~/components/interface/connect/ConnectModal'
 import { Container } from '~/components/interface/Container'
 import DashboardFooter from '~/components/interface/layouts/index/DashboardFooter'
 import BaseGovernanceIncidentBanner from '~/components/interface/layouts/index/BaseGovernanceIncidentBanner'
+import WindDownBanner from '~/components/interface/layouts/index/WindDownBanner'
 import { usePathname } from 'next/navigation'
 
 // Paths that shouldn't be wrapped in the default layout
@@ -36,6 +37,7 @@ export default function DashboardLayout({
             <ConnectModal />
             <DashboardHeader />
             <BaseGovernanceIncidentBanner />
+            <WindDownBanner />
 
             <div className="flex flex-col gap-10 min-h-screen">{children}</div>
 
