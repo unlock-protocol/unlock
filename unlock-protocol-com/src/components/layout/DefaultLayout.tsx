@@ -4,6 +4,7 @@ import { CgArrowLongRight as ArrowRight } from 'react-icons/cg'
 import { EMAIL_SUBSCRIPTION_FORM } from '../../config/constants'
 import { unlockConfig } from '../../config/unlock'
 import { useMembership } from '../../hooks/useMembership'
+import { WindDownBar } from '../interface/WindDownBar'
 
 interface Props {
   children?: ReactNode | ReactNode[]
@@ -227,6 +228,7 @@ export function Layout({ children }: Props) {
 
   return (
     <>
+      <WindDownBar />
       <div className="px-6">
         <div className={`${containerClass}`}>
           <HeaderNav {...MENU} />

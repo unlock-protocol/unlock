@@ -31,6 +31,14 @@ const config: Config = {
     ],
   ],
   themeConfig: {
+    announcementBar: {
+      id: 'unlock-labs-wind-down',
+      content:
+        '<strong>Unlock Labs is winding down.</strong> The protocol stays on-chain, but our hosted services will be retired on January 15, 2027. <a href="https://unlock-protocol.com/blog/unlock-labs-wind-down">Read the announcement</a> or <a target="_blank" rel="noopener noreferrer" href="https://unlock-protocol.github.io/unlock/">withdraw funds held by your locks</a>.',
+      backgroundColor: '#fffbeb',
+      textColor: '#78350f',
+      isCloseable: false,
+    },
     colorMode: {
       defaultMode: 'light',
       disableSwitch: true,

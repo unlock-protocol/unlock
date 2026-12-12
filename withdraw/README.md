@@ -7,7 +7,7 @@ Unlock Labs is winding down. The protocol contracts stay on-chain forever, but t
 RPC will be retired. This page is the durable, self-service way for a lock manager to get their funds out without
 any Unlock server.
 
-**Live page:** https://unlock-protocol.github.io/unlock/withdraw/ _(enable GitHub Pages for this repo to activate)._
+**Live page:** https://unlock-protocol.github.io/unlock/
 
 ## How it works
 
