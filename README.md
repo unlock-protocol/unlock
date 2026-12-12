@@ -3,6 +3,8 @@
 
 ---
 
+> [!IMPORTANT] > **Unlock Labs is winding down.** The Unlock Protocol contracts stay on-chain and permissionless, but the hosted services (dashboard, checkout, card payments, automatic renewals, emails, subgraph, RPC proxy) will be retired on or around January 15, 2027. Lock managers can withdraw funds held by their locks at any time with the static [withdraw tool](https://unlock-protocol.github.io/unlock/). Read the [announcement](https://unlock-protocol.com/blog/unlock-labs-wind-down).
+
 This repository includes all the code deployed by Unlock, including smart contracts and the web app running at [unlock-protocol.com](https://unlock-protocol.com).
 
 > Unlock is a membership protocol, built on a blockchain. It enables creators to monetize their content or software without relying on a middleman. It lets consumers manage all of their subscriptions in a consistent way, as well as earn discounts when they share the best content and applications they use.
