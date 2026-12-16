@@ -20760,7 +20760,7 @@ __metadata:
     tsup: "npm:8.5.0"
     tsx: "npm:4.20.6"
     typescript: "npm:5.8.3"
-    vite: "npm:7.3.7"
+    vite: "npm:7.3.8"
     vite-plugin-svgr: "npm:4.5.0"
     vite-tsconfig-paths: "npm:4.3.2"
   peerDependencies:
@@ -21089,7 +21089,7 @@ __metadata:
     next: "npm:14.2.35"
     prettier: "npm:3.6.2"
     typescript: "npm:5.9.2"
-    vite: "npm:7.3.7"
+    vite: "npm:7.3.8"
     vite-plugin-node-polyfills: "npm:0.24.0"
   languageName: unknown
   linkType: soft
@@ -21107,7 +21107,7 @@ __metadata:
     postmate: "npm:1.5.2"
     tsup: "npm:8.5.0"
     typescript: "npm:5.9.2"
-    vite: "npm:7.3.7"
+    vite: "npm:7.3.8"
     vite-plugin-css-injected-by-js: "npm:3.5.2"
     vite-plugin-node-polyfills: "npm:0.24.0"
     vitest: "npm:3.2.4"
@@ -21249,7 +21249,7 @@ __metadata:
     tsx: "npm:4.20.6"
     typescript: "npm:5.9.2"
     url-loader: "npm:4.1.1"
-    vite: "npm:7.3.7"
+    vite: "npm:7.3.8"
     vite-plugin-node-polyfills: "npm:0.24.0"
     vite-plugin-svgr: "npm:4.5.0"
     vite-tsconfig-paths: "npm:4.3.2"
@@ -51809,9 +51809,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:7.3.7":
-  version: 7.3.7
-  resolution: "vite@npm:7.3.7"
+"vite@npm:7.3.8":
+  version: 7.3.8
+  resolution: "vite@npm:7.3.8"
   dependencies:
     esbuild: "npm:^0.27.0 || ^0.28.0"
     fdir: "npm:^6.5.0"
@@ -51860,7 +51860,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10/a4ff9858afbb83a882cd79809d32cc0dda26d442fd2c6b230f73db988d770a6269b78b8d7327a79464c424589dc9c511af4223e8eba3189d115a925ad2585b16
+  checksum: 10/5587fe9d9978424405a453f98e10cf7c5e29fc19a5610f725c3db135cb1b4d07e4f82dcce67302a453e58ce301dc06fa7c0b9ca1190529dcd8ad5606643a05c6
   languageName: node
   linkType: hard
 
