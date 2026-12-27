@@ -5,6 +5,7 @@ import {
   Input,
   Select,
   ToggleSwitch,
+  Tooltip,
 } from '@unlock-protocol/ui'
 import { Token } from '@unlock-protocol/types'
 import { useForm, useWatch } from 'react-hook-form'
@@ -40,6 +41,19 @@ interface CreateLockFormProps {
   hideFields?: string[]
   isLoading?: boolean
   defaultOptions?: any
+}
+
+const HelpLabel = ({ label, tip }: { label: string; tip: string }) => {
+  return (
+    <Tooltip tip={tip} label={label} side="top">
+      <span
+        className="cursor-help underline decoration-dotted underline-offset-4"
+        tabIndex={0}
+      >
+        {label}
+      </span>
+    </Tooltip>
+  )
 }
 
 export const NetworkDescription = ({ network }: { network: number }) => {
@@ -208,6 +222,7 @@ export const CreateLockForm = ({
                 label="Name:"
                 autoComplete="off"
                 placeholder="Lock Name"
+                description="The public name of your membership, shown to buyers at checkout. You can change it later."
                 {...register('name', {
                   required: true,
                   minLength: 3,
@@ -222,9 +237,14 @@ export const CreateLockForm = ({
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
                 <label className="block px-1 text-base" htmlFor="">
-                  {defaultOptions.expirationDuration?.label
-                    ? defaultOptions.expirationDuration.label
-                    : 'Membership duration'}
+                  <HelpLabel
+                    label={
+                      defaultOptions.expirationDuration?.label
+                        ? defaultOptions.expirationDuration.label
+                        : 'Membership duration'
+                    }
+                    tip="How long each membership stays valid before it needs renewing. Turn on Unlimited for memberships that never expire."
+                  />
                   :
                 </label>
                 {!defaultOptions.notUnlimited && (
@@ -279,7 +299,11 @@ export const CreateLockForm = ({
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between">
                   <label className="block px-1 text-base" htmlFor="">
-                    Number of memberships for sale:
+                    <HelpLabel
+                      label="Number of memberships for sale"
+                      tip="The maximum number of memberships that can ever be sold. Turn on Unlimited for no cap."
+                    />
+                    :
                   </label>
                   <ToggleSwitch
                     title="Unlimited"
@@ -320,7 +344,11 @@ export const CreateLockForm = ({
             <div className="relative flex flex-col gap-1">
               <div className="flex items-center justify-between">
                 <label className="px-1 mb-2 text-base" htmlFor="">
-                  Membership price:
+                  <HelpLabel
+                    label="Membership price"
+                    tip="What each buyer pays in the token you select below. Turn on Free to charge nothing."
+                  />
+                  :
                 </label>
                 {!defaultOptions.notFree && (
                   <ToggleSwitch
