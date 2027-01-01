@@ -16,15 +16,15 @@
   "dependencies": {
     "@unlock-protocol/paywall": "workspace:./packages/paywall",
     "next": "14.2.35",
-    "vite-plugin-node-polyfills": "0.24.0"
+    "vite-plugin-node-polyfills": "0.28.0"
   },
   "license": "MIT",
   "devDependencies": {
     "@unlock-protocol/eslint-config": "workspace:./packages/eslint-config",
     "@unlock-protocol/tsconfig": "workspace:./packages/tsconfig",
-    "eslint": "9.39.1",
-    "prettier": "3.6.2",
-    "typescript": "5.9.2",
+    "eslint": "9.39.5",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
     "vite": "7.3.7"
   },
   "browserslist": [
