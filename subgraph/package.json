@@ -24,21 +24,21 @@
     "test": "graph test -v 0.5.2"
   },
   "dependencies": {
-    "@graphprotocol/graph-cli": "0.87.0",
-    "@graphprotocol/graph-ts": "0.35.1",
+    "@graphprotocol/graph-cli": "0.98.1",
+    "@graphprotocol/graph-ts": "0.38.2",
     "@unlock-protocol/eslint-config": "workspace:./packages/eslint-config",
     "@unlock-protocol/networks": "workspace:^",
-    "eslint": "9.22.0",
-    "fs-extra": "11.2.0",
+    "eslint": "9.39.5",
+    "fs-extra": "11.4.1",
     "handlebars": "4.7.10",
-    "yargs": "17.7.2"
+    "yargs": "17.7.3"
   },
   "installConfig": {
     "hoistingLimits": "workspaces"
   },
   "devDependencies": {
-    "ethers": "6.13.5",
-    "graphql": "16.9.0",
+    "ethers": "6.18.0",
+    "graphql": "16.16.0",
     "matchstick-as": "0.6.0",
     "mustache": "4.2.0"
   }
