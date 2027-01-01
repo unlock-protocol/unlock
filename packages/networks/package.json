@@ -36,17 +36,17 @@
   "devDependencies": {
     "@unlock-protocol/tsconfig": "workspace:^",
     "@unlock-protocol/types": "workspace:^",
-    "eslint": "9.39.1",
-    "fs-extra": "11.3.2",
-    "tsup": "8.5.0",
-    "typescript": "5.9.2"
+    "eslint": "9.39.5",
+    "fs-extra": "11.4.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3"
   },
   "files": [
     "dist"
   ],
   "dependencies": {
     "eslint-plugin-sort-keys-fix": "1.1.2",
-    "ethers": "6.15.0",
-    "tsx": "4.20.6"
+    "ethers": "6.18.0",
+    "tsx": "4.23.18"
   }
 }
